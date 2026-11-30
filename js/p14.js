@@ -33,7 +33,7 @@ const css=`<style>
 .cs details{border:1px solid var(--cardb);border-radius:18px;background:var(--card);overflow:hidden}
 .cs summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;min-height:56px}
 .cs summary::-webkit-details-marker{display:none}
-.cs .cs-h{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--gold2);background:rgba(226,199,121,.12);border:1px solid rgba(226,199,121,.28)}
+.cs .cs-h{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--gold2);background:rgba(240,199,115,.12);border:1px solid rgba(240,199,115,.28)}
 .cs .cs-h svg{width:26px;height:26px}
 .cs .cs-t{flex:1;min-width:0}.cs .cs-t b{display:block;font-size:1.05rem;color:var(--text)}.cs .cs-t small{color:var(--muted);font-size:.8rem}
 .cs .cs-n{font-size:.78rem;color:var(--muted);border:1px solid var(--cardb);border-radius:999px;padding:1px 9px}

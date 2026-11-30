@@ -4,7 +4,7 @@ const {Pages,app,$,$$,LS,AR,esc,loadScript,crumbs,toast}=API;
 (window.AmalSections=window.AmalSections||[]).push(['ibtihalat.html','الابتهالات والمبتهلون','audio','headset']);
 const css=`<style>
 .ib-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.ib-c{display:block;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.05);text-align:center;text-decoration:none;color:inherit}
-.ib-av{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:2.2rem;background:linear-gradient(135deg,#3b2a78,#14284b);color:#e7c76a;border:2px solid rgba(231,199,106,.5)}.ib-av img{width:100%;height:100%;object-fit:cover}
+.ib-av{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:2.2rem;background:linear-gradient(135deg,#263e6c,#14284b);color:#e7c76a;border:2px solid rgba(231,199,106,.5)}.ib-av img{width:100%;height:100%;object-fit:cover}
 .ib-c b{display:block}.ib-c small{opacity:.7}
 .ib-hd{display:flex;gap:14px;align-items:center}.ib-hd .ib-av{width:110px;height:110px;margin:0;flex:none}
 .tk{display:flex;align-items:center;gap:8px;width:100%;text-align:right;padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.04);color:inherit;font:inherit;margin:4px 0;cursor:pointer}.tk.on{border-color:#e7c76a;background:rgba(231,199,106,.12)}.tk span{flex:1;overflow:hidden;text-overflow:ellipsis}
