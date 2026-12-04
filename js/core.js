@@ -93,7 +93,7 @@ async function dlAudio(u,name){if(dlBusy){toast('تنزيل آخر جارٍ، ا
 window.dlAudio=dlAudio;
 /* ---------- audio ---------- */
 const au=new Audio();au.preload='none';
-const P={rec:LS.get('reciter','yasser-dosari'),s:LS.get('lastSurah',1),rep:LS.get('rep',0),q:null,R:null};
+const P={rec:(r=>r==='alsayed-metwally'?'yasser-dosari':r)(LS.get('reciter','yasser-dosari')),s:LS.get('lastSurah',1),rep:LS.get('rep',0),q:null,R:null};
 const fmt=t=>{if(!isFinite(t))return'0:00';t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
 const recOf=k=>P.R.find(r=>r.key===k);
 const url=(r,s)=>r.server+String(s).padStart(3,'0')+'.mp3';
