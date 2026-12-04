@@ -5,7 +5,7 @@ const css=document.createElement('style');css.textContent=`body:not(.pl-on) #pla
 #player .pclose{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:10px;padding:3px 9px;cursor:pointer;font:inherit}
 .hc{display:grid;gap:10px;grid-template-columns:1fr;margin:14px 0}@media(min-width:720px){.hc.two{grid-template-columns:1fr 1fr}}
 .hc .c{border:1px solid var(--gold);border-radius:16px;background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-.hc .c h4{margin:0;color:var(--gold2,#f0c773);font-family:Amiri,serif;font-size:1.15rem}.hc .c .muted{font-size:.9rem}.hc .c .row{display:flex;gap:8px;flex-wrap:wrap}`;document.head.appendChild(css);
+.hc .c h4{margin:0;color:var(--gold2,#DDC99D);font-family:Amiri,serif;font-size:1.15rem}.hc .c .muted{font-size:.9rem}.hc .c .row{display:flex;gap:8px;flex-wrap:wrap}`;document.head.appendChild(css);
 const A=window.__amal;
 if(A&&A.au){A.au.addEventListener('play',()=>document.body.classList.add('pl-on'));
  const ctl=document.querySelector('#player .ctl');if(ctl&&!ctl.querySelector('.pclose')){const b=document.createElement('button');b.className='pclose';b.textContent='✕';b.title='إغلاق المشغّل';b.setAttribute('aria-label','إغلاق المشغّل');b.onclick=()=>{A.au.pause();document.body.classList.remove('pl-on')};ctl.appendChild(b)}}

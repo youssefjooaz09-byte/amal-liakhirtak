@@ -4,17 +4,17 @@ const {Pages,app,$,LS,AR}=API;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const css=document.createElement('style');css.textContent=`
 .x22{border:1px solid var(--gold);border-radius:16px;background:var(--card);padding:14px 16px;margin:12px 0}
-.x22 h3,.x22 h4{margin:0 0 8px;color:var(--gold2,#f0c773);font-family:Amiri,serif}
+.x22 h3,.x22 h4{margin:0 0 8px;color:var(--gold2,#DDC99D);font-family:Amiri,serif}
 .x22 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .x22 .chip{border:1px solid var(--gold);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}
-.x22 .chip.on{background:var(--gold);color:#0f2147}
+.x22 .chip.on{background:var(--gold);color:#0e1a2b}
 .x22 .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0}.x22 .bar i{display:block;height:100%;background:var(--gold)}
 .x22 input[type=number]{width:90px;background:transparent;color:inherit;border:1px solid var(--gold);border-radius:10px;padding:6px;font:inherit}
 .x22 .big{font-size:1.15rem;line-height:2}
 .x22 table{width:100%;border-collapse:collapse;font-size:.9rem}.x22 td{padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.1)}
 .x22 tr.dn td{opacity:.55}
-.tsbtn{display:block;margin:12px auto;width:200px;height:200px;border-radius:50%;border:4px solid var(--gold);background:radial-gradient(circle,rgba(240,199,115,.18),transparent 70%);color:inherit;font:700 3.4rem Cairo,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation}
-.tsbtn:active{transform:scale(.96)}.tsbtn.hit{background:var(--gold);color:#0f2147}
+.tsbtn{display:block;margin:12px auto;width:200px;height:200px;border-radius:50%;border:4px solid var(--gold);background:radial-gradient(circle,rgba(221,201,157,.18),transparent 70%);color:inherit;font:700 3.4rem Cairo,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation}
+.tsbtn:active{transform:scale(.96)}.tsbtn.hit{background:var(--gold);color:#0e1a2b}
 .tsd{font-family:Amiri,serif;font-size:1.5rem;text-align:center;margin:6px 0}
 .qs22{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}@media(min-width:720px){.qs22{grid-template-columns:repeat(4,1fr)}}
 .qs22 a{border:1px solid var(--gold);border-radius:14px;padding:12px;text-align:center;background:var(--card);color:inherit;text-decoration:none;font-weight:700}

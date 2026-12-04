@@ -169,7 +169,7 @@ Pages.quiz=async(p)=>{const Q=await needQ();await loadScript('data/juz.js','JUZ'
     area.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجتك: ${AR(score)} من ${AR(qs.length)}</h3><div class="muted">+${AR(pts)} نقطة</div><div class="toolbar" style="justify-content:center"><button class="btn gold" id="again">إعادة الاختبار</button><a class="btn" href="quiz.html">النتائج</a></div></div>`;$('#again').onclick=()=>run(qs.slice().sort(()=>Math.random()-.5),label);return}
    const q=qs[i];const opts=[q.a,...q.d].sort(()=>Math.random()-.5);
    area.innerHTML=`<div class="card"><div class="muted">سؤال ${AR(i+1)} من ${AR(qs.length)} · ${({e:'سهل',m:'متوسط',h:'صعب'}[q.l]||'متوسط')}</div><h3 style="white-space:pre-line;font-family:'Amiri Quran','Amiri',serif;font-size:1.5rem">${esc(q.q)}</h3><div class="toolbar" style="flex-direction:column;align-items:stretch">${opts.map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
-   area.onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const ok=b.dataset.o===q.a;$$('[data-o]',area).forEach(x=>{x.disabled=true;if(x.dataset.o===q.a)x.style.borderColor='var(--sky)';});if(ok){score++;pts+={e:10,m:15,h:20}[q.l]}b.style.background=ok?'rgba(110,193,228,.3)':'rgba(200,80,80,.3)';
+   area.onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const ok=b.dataset.o===q.a;$$('[data-o]',area).forEach(x=>{x.disabled=true;if(x.dataset.o===q.a)x.style.borderColor='var(--sky)';});if(ok){score++;pts+={e:10,m:15,h:20}[q.l]}b.style.background=ok?'rgba(221,201,157,.3)':'rgba(200,80,80,.3)';
     $('#fb').innerHTML=`<div class="notice">${ok?'✓ إجابة صحيحة':'✗ الإجابة الصحيحة: '+esc(q.a)}<br>${esc(q.e)}</div><button class="btn primary" id="nx">${i+1<qs.length?'التالي':'النتيجة'}</button>`;$('#nx').onclick=()=>{i++;show()}}};show()};
  const pick=(pool,rand)=>{const out=[];let last='';const a=pool.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(rand()*(k+1));[a[k],a[j]]=[a[j],a[k]]}const prev=LS.get('qprev',[]);const fresh=a.filter(x=>!prev.includes(x.id));(fresh.length>=10?fresh:a).slice(0,10).forEach(x=>out.push(x));return out};
  $('#qs').onclick=()=>{const c=$('#qc').value,l=$('#ql').value;const pool=BANK.filter(b=>(c==='الكل'||b.cat===c)&&(!l||b.l===l));if(pool.length<4){toast('عدد الأسئلة غير كافٍ');return}const qs=pick(pool,Math.random);LS.set('qprev',qs.map(x=>x.id));run(qs,c)};
@@ -184,5 +184,5 @@ if(window.AmalExtra16)window.AmalExtra16(API);
 if(window.AmalExtra18)window.AmalExtra18(API);
 if(window.AmalExtra20)window.AmalExtra20(API);
 if(window.AmalExtra21)window.AmalExtra21(API);
-if(window.AmalExtra22)window.AmalExtra22(API);if(window.AmalExtra23)window.AmalExtra23(API);
+if(window.AmalExtra22)window.AmalExtra22(API);if(window.AmalExtra23)window.AmalExtra23(API);if(window.AmalExtra25)window.AmalExtra25(API);
 };

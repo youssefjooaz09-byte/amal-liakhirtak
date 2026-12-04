@@ -19,7 +19,7 @@ const ITEMS=[
  ['radio.html','إذاعة القرآن الكريم','audio','mosque'],['oldschool.html','مدرسة التلاوة المصرية القديمة','audio','headset'],
  ['quiz.html','الأسئلة الدينية','act','quiz'],['cards.html','بطاقات يومية','act','spark'],['journal.html','مفكرتي','act','scroll'],['favorites.html','المفضلة','act','star'],
  ['library.html','الكتب الإسلامية','library','lib'],['storyhub.html','القصص والحكايات','library','scroll'],['prophets.html','الأنبياء','library','star'],['glossary.html','قاموس المصطلحات','library','book'],['names-of-allah.html','أسماء الله الحسنى','library','spark'],['kids.html','ركن الأطفال','library','star'],['newmuslim.html','المسلم الجديد','library','star'],['images.html','معرض الصور','more','image'],['wallpapers.html','مركز الخلفيات','more','image'],['videomaker.html','صانع الفيديو','more','image'],['shelf.html','رفّ كتبي','more','lib'],['sources.html','المصادر','more','lib'],['settings.html','الإعدادات','more','spark'],['contact.html','تواصل مع المطور','more','spark'],['report.html','إبلاغ عن خطأ','more','spark'],['share.html','شارك الموقع','more','spark'],
- ['azkar.html','الأذكار','worship','beads'],['duas.html','الأدعية','worship','hands'],['wird.html','ورد يومي','worship','beads'],['salah.html','مواقيت الصلاة','worship','clock'],['qibla.html','اتجاه القبلة','worship','compass'],['hijri.html','التقويم الهجري','worship','clock'],['zad.html','زاد رمضان','worship','spark'],['remind.html','التذكير بالصلاة','more','clock']
+ ['azkar.html','الأذكار','worship','beads'],['duas.html','الأدعية','worship','hands'],['wird.html','ورد يومي','worship','beads'],['salah.html','مواقيت الصلاة','worship','clock'],['qibla.html','اتجاه القبلة','worship','compass'],['hijri.html','التقويم الهجري','worship','clock'],['zad.html','شهر رمضان المبارك','worship','spark'],['remind.html','التذكير بالصلاة','more','clock']
 ];
 /* new sections register here in later phases: window.AmalSections.push([href,label,cat,icon]) */
 window.AmalSections=window.AmalSections||[];
@@ -33,7 +33,7 @@ const css=`<style>
 .cs details{border:1px solid var(--cardb);border-radius:18px;background:var(--card);overflow:hidden}
 .cs summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;min-height:56px}
 .cs summary::-webkit-details-marker{display:none}
-.cs .cs-h{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--gold2);background:rgba(240,199,115,.12);border:1px solid rgba(240,199,115,.28)}
+.cs .cs-h{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--gold2);background:rgba(221,201,157,.12);border:1px solid rgba(221,201,157,.28)}
 .cs .cs-h svg{width:26px;height:26px}
 .cs .cs-t{flex:1;min-width:0}.cs .cs-t b{display:block;font-size:1.05rem;color:var(--text)}.cs .cs-t small{color:var(--muted);font-size:.8rem}
 .cs .cs-n{font-size:.78rem;color:var(--muted);border:1px solid var(--cardb);border-radius:999px;padding:1px 9px}
