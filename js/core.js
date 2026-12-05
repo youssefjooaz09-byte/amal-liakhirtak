@@ -37,7 +37,7 @@ const NAV=[['index.html','الرئيسية','home'],['allsections.html','جمي�
 const SOON=[];
 const SOON_PHASE={tafsir:4,prophets:4,seerah:4,companions:4,images:5,fiqh:5,'names-of-allah':5,library:5,salah:5,qibla:5};
 document.body.insertAdjacentHTML('afterbegin',`
-<header class="top"><div class="bar"><a class="logo" href="index.html"><span class="lg1">بَصائر</span><small>بصيرةٌ تنير دربك</small></a>
+<header class="top"><div class="bar"><a class="logo" href="index.html" aria-label="بصائر"><img class="lgimg" src="img/logo-badge.png" alt="بصائر" width="68" height="40" decoding="async"></a>
 <button class="btn" id="menuToggle" aria-label="القائمة">☰</button>
 <nav class="menu" id="menu">${NAV.map(n=>`<a href="${n[0]}" data-p="${n[2]}">${n[1]}</a>`).join('')}</nav>
 <div class="tools"><div class="searchbox"><input id="q" type="search" placeholder="🔍 ابحث في القرآن والسور" autocomplete="off"><div id="sres"></div></div>
