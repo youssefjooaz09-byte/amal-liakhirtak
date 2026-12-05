@@ -22,7 +22,7 @@ Pages.ibtihalat=async(p)=>{
  const D=await loadScript('data/ibtihalat.js','IBT');const id=p.get('id');const m=id&&D.find(x=>x.id===id);
  if(!m){
   const main=D.filter(x=>!x.x),ext=D.filter(x=>x.x);
-  const card=x=>`<a class="ib-c" href="ibtihalat.html?id=${x.id}">${av(x)}<b>${esc(x.n)}</b><small>${esc(x.r)}${x.t.length?' · '+AR(x.t.length)+' تسجيل':' · بلا تسجيل بعد'}</small></a>`;
+  const card=x=>`<a class="ib-c" href="ibtihalat.html?id=${x.id}">${av(x)}<b>${esc(x.n)}</b><small>${esc(x.r)}${x.t.length?'':' · بلا تسجيل بعد'}</small></a>`;
   app.innerHTML=css+crumbs([['الابتهالات والمبتهلون']])+`<h2 class="sec">الابتهالات والمبتهلون</h2>
   <input class="field" id="iq" type="search" placeholder="ابحث باسم المبتهل…" style="width:100%;margin:8px 0"><h2 class="sec">المبتهلون</h2><div class="ib-g" id="ig1">${main.map(card).join('')}</div><h2 class="sec">مبتهلون وأسماء أخرى أضفناها</h2><div class="ib-g" id="ig2">${ext.map(card).join('')}</div>`;
   $('#iq').oninput=e=>{const q=API.norm?API.norm(e.target.value):e.target.value;[['ig1',main],['ig2',ext]].forEach(([g,L])=>{$('#'+g).innerHTML=L.filter(x=>!q||(API.norm?API.norm(x.n):x.n).includes(q)).map(card).join('')})};

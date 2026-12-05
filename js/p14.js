@@ -52,7 +52,7 @@ const css=`<style>
 .as-star{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:1.3rem;cursor:pointer}
 .as-star.on{color:var(--gold2)}
 </style>`;
-const catHtml=(c,open)=>{const it=inCat(c.id);return `<details ${open?'open':''} data-c="${c.id}"><summary><span class="cs-h">${icon(c.ic)}</span><span class="cs-t"><b>${c.t}</b><small>${c.d}</small></span><span class="cs-n">${API.AR(it.length)}</span><span class="cs-c">‹</span></summary><div class="cs-b">${it.map(link).join('')}</div></details>`};
+const catHtml=(c,open)=>{const it=inCat(c.id);return `<details ${open?'open':''} data-c="${c.id}"><summary><span class="cs-h">${icon(c.ic)}</span><span class="cs-t"><b>${c.t}</b><small>${c.d}</small></span><span class="cs-c">‹</span></summary><div class="cs-b">${it.map(link).join('')}</div></details>`};
 window.AmalCats={
  find(q){const n=(API.norm||(x=>x))(q);return all().filter(i=>(API.norm||(x=>x))(i[1]).includes(n)).slice(0,6)},
  home(){const f=fav();const chips=f.length?`<div class="cs-chips">${f.map(h=>{const i=all().find(x=>x[0]===h);return i?`<a href="${i[0]}">★ ${esc(i[1])}</a>`:''}).join('')}</div>`:'';

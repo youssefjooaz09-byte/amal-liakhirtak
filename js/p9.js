@@ -178,10 +178,10 @@ const mb=n=>AR(String(n).replace('.',','))+' ميجا';
 Pages.videos=async(p)=>{const V=await VD();V.forEach(x=>{x.c=x.c||vcat(x)});let q=p.get('q')||'',c=p.get('c')||'',a=p.get('a')||'',lim=30;
  const authors=Object.entries(V.reduce((m,x)=>{if(x.a)m[x.a]=(m[x.a]||0)+1;return m},{})).sort((x,y)=>y[1]-x[1]).slice(0,25);
  const draw=()=>{const L=V.filter(x=>(!c||x.c===c)&&(!a||x.a===a)&&(!q||norm(x.t+' '+x.a+' '+x.d).includes(norm(q))));
-  $('#vl').innerHTML=L.slice(0,lim).map(x=>`<a class="card" style="display:block;margin:8px 0" href="video.html?id=${x.id}"><b style="font-family:Amiri;font-size:1.15rem">${esc(x.t)}</b><div class="muted">${esc(x.a||'')}${x.a?' · ':''}${x.c} · ${x.l.length>1?AR(x.l.length)+' مقطع':'مقطع واحد'}</div></a>`).join('')||'<div class="notice">لا نتائج.</div>';
+  $('#vl').innerHTML=L.slice(0,lim).map(x=>`<a class="card" style="display:block;margin:8px 0" href="video.html?id=${x.id}"><b style="font-family:Amiri;font-size:1.15rem">${esc(x.t)}</b><div class="muted">${esc(x.a||'')}${x.a?' · ':''}${x.c}</div></a>`).join('')||'<div class="notice">لا نتائج.</div>';
   $('#vn').textContent=AR(L.length)+' مادة مرئية';$('#vm').style.display=L.length>lim?'':'none'};
  const tot=V.reduce((n,x)=>n+x.l.length,0);
- wrapP('دروس مرئية','دروس مرئية',`<div class="notice">${AR(V.length)} مادة مرئية (${AR(tot)} مقطع) من موقع إسلام هاوس الرسمي، يُشغَّل كل مقطع من ملفاته مباشرة وتم التحقق من تشغيل كل ملف. التصنيف حسب الموضوع تقريبي ويعتمد على عنوان المادة، والوصف والعنوان والملقي كما هي في المصدر.</div>
+ wrapP('دروس مرئية','دروس مرئية',`<div class="notice">مواد مرئية من موقع إسلام هاوس الرسمي، يُشغَّل كل مقطع من ملفاته مباشرة وتم التحقق من تشغيل كل ملف. التصنيف حسب الموضوع تقريبي ويعتمد على عنوان المادة، والوصف والعنوان والملقي كما هي في المصدر.</div>
  <div class="p9row"><input class="field" id="vq" type="search" placeholder="ابحث بالعنوان أو اسم الشيخ" value="${esc(q)}" style="flex:1;min-width:0"></div>
  <div class="p9row" style="margin:8px 0"><select class="field" id="vc" style="flex:1;min-width:0"><option value="">كل المواضيع</option>${[...VCATS.map(x=>x[0]),'متنوعة'].map(n=>`<option ${n===c?'selected':''}>${n}</option>`).join('')}</select><select class="field" id="va" style="flex:1;min-width:0"><option value="">كل المشايخ والجهات</option>${authors.map(([n,k])=>`<option value="${esc(n)}" ${n===a?'selected':''}>${esc(n)} (${AR(k)})</option>`).join('')}</select></div>
  <div class="muted" id="vn"></div><div id="vl"></div><button class="btn gold" id="vm" style="width:100%;margin:10px 0">عرض المزيد</button>`);
@@ -199,7 +199,7 @@ Pages.video=async(p)=>{const V=await VD(),x=V.find(y=>String(y.id)===p.get('id')
  <div class="p9row" style="margin:8px 0"><a class="btn sm" href="${esc(u)}" download target="_blank" rel="noopener">تحميل المقطع (${mb(L[2])})</a></div>
  <div class="notice">الجودة: المصدر يوفر نسخة واحدة من كل مقطع بجودة ثابتة، فلا يمكن للموقع تغييرها. ولتوفير الإنترنت لا يبدأ التحميل إلا عند التشغيل، ويمكنك تحميل المقطع لمشاهدته بدون اتصال.</div></div>
  ${x.d?`<div class="notice">${esc(x.d)}</div>`:''}
- ${x.l.length>1?`<h3 class="sec">المقاطع <small class="muted">${AR(x.l.length)}</small></h3><div class="p9g" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${x.l.map((l,i)=>`<a class="btn ${i+1===n?'gold':''}" style="text-align:center" href="video.html?id=${x.id}&n=${i+1}" title="${esc(l[0])}">${AR(i+1)}</a>`).join('')}</div>`:''}
+ ${x.l.length>1?`<h3 class="sec">المقاطع </h3><div class="p9g" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${x.l.map((l,i)=>`<a class="btn ${i+1===n?'gold':''}" style="text-align:center" href="video.html?id=${x.id}&n=${i+1}" title="${esc(l[0])}">${AR(i+1)}</a>`).join('')}</div>`:''}
  <div class="muted" style="margin-top:10px">المصدر: <a href="https://islamhouse.com/ar/videos/${x.id}/" target="_blank" rel="noopener">إسلام هاوس</a></div><br><a class="btn" href="videos.html">كل الدروس المرئية</a>`);
  const v=$('#vp');const ls=LS.get('vidlast',{});ls[x.id]=n;LS.set('vidlast',ls);
  v.playbackRate=st.rate;v.addEventListener('loadedmetadata',()=>{const t=gp()[key];if(t&&t>5&&t<v.duration-5)v.currentTime=t;v.playbackRate=st.rate});
