@@ -1,4 +1,4 @@
-/* BASAIR identity: ivory + navy + soft gold. Light default, dark navy optional. */
+/* MA'AB identity: ivory + navy + soft gold. Light default, dark navy optional. */
 :root{--bg:#0E1A2B;--card:#172B46;--cardb:rgba(221,201,157,.22);--text:#F5F0E6;--muted:#B8BFC9;--navy:#0E1A2B;--navy2:#172B46;--purple:#DDC99D;--purple2:#243B59;--gold:#C5A66A;--gold2:#DDC99D;--ivory:#F5F0E6;--shadow:0 8px 24px rgba(0,0,0,.3)}
 body.light{--bg:#F5F0E6;--card:#FFFFFF;--cardb:#E7E0D3;--text:#263449;--muted:#77808C;--navy:#172B46;--navy2:#243B59;--purple:#172B46;--purple2:#243B59;--gold:#C5A66A;--gold2:#9A7B3F;--ivory:#F5F0E6;--shadow:0 6px 20px rgba(23,43,70,.07)}
 body{font-family:'Tajawal','Cairo',sans-serif;line-height:1.9;background-color:var(--bg);color:var(--text)}
