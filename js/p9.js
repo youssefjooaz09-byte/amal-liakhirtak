@@ -214,8 +214,34 @@ Pages.video=async(p)=>{const V=await VD(),x=V.find(y=>String(y.id)===p.get('id')
 
 /* ---------- sheikhs' official YouTube lessons ---------- */
 const SD=()=>Promise.all([loadScript('data/sheikhs.js','SHVID'),loadScript('data/ghaleez.js','GHZ').catch(()=>[])]).then(([a,b])=>a.concat(b));
+const SHXK=()=>window.SHX?Promise.resolve(window.SHX):loadScript('data/sheikhs-x-index.js','SHX');
+const SHXF=k=>window['SH_'+k.toUpperCase()]?Promise.resolve(window['SH_'+k.toUpperCase()]):loadScript('data/sheikhs-'+k+'.js','SH_'+k.toUpperCase());
+const SHXO=(k,n)=>{const g='SH_'+k.toUpperCase()+'_OTHER_'+n;return window[g]?Promise.resolve(window[g]):loadScript('data/sheikhs-'+k+'-other-'+n+'.js',g)};
+const SHXM=()=>window.SHXMAP?Promise.resolve(window.SHXMAP):loadScript('data/sheikhs-x-map.js','SHXMAP');
+const SHXBLOCK=X=>{const K=Object.keys(X);if(!K.length)return '';
+ return `<h3 class="sec">دروس الشيخين (كل السلاسل)</h3><div class="notice">دروس الشيخ أبي إسحاق الحويني والشيخ الدكتور محمد حسان من قناتهما على يوتيوب، تُعرض بمشغّل يوتيوب نفسه. اختر سلسلة لعرض مقاطعها.</div>`+
+ K.map(n=>{const o=X[n];return `<div class="card" style="margin:8px 0"><b style="font-family:Amiri;font-size:1.15rem">${esc(n)}</b><div class="muted">${AR(o.s)} سلسلة (${AR(o.sc)} مقطع) · ${AR(o.oc)} مقطع آخر · الإجمالي ${AR(o.c)} · <a href="${o.u}" target="_blank" rel="noopener">القناة على يوتيوب</a></div><div style="margin-top:6px">${o.series.map(x=>`<a class="btn sm" style="margin:2px;display:inline-block" href="sheikhs.html?x=${o.k}&s=${encodeURIComponent(x.id)}">${esc(x.t)} (${AR(x.c)})</a>`).join('')}<a class="btn sm gold" style="margin:2px;display:inline-block" href="sheikhs.html?x=${o.k}&s=other">فيديوهات أخرى (${AR(o.oc)})</a></div></div>`}).join('')};
+const SHXSERIES=async(p,X,key,sid)=>{const F=await SHXF(key),o=X[F.name]||{};
+ if(sid==='other'){const total=o.oc||0,chunks=o.chunks||0;let shown=0,loaded=0;
+  wrapP('فيديوهات أخرى — '+F.name,'دروس الشيوخ',`<div class="muted">${esc(F.name)} · ${AR(total)} مقطع خارج السلاسل</div>
+  <div class="notice">تُعرض المقاطع من يوتيوب نفسه (مشغّل يوتيوب الرسمي) من قناة الشيخ.</div>
+  <div id="sho"></div><button class="btn gold" id="shm" style="width:100%;margin:10px 0">عرض المزيد</button>
+  <div class="muted" id="shc"></div><br><a class="btn" href="sheikhs.html">كل دروس الشيوخ</a>`);
+  const box=$('#sho'),more=$('#shm'),cnt=$('#shc');
+  const render=list=>{box.insertAdjacentHTML('beforeend',list.map(x=>`<a class="card" style="display:block;margin:8px 0" href="sheikh.html?v=${x.v}"><b style="font-family:Amiri;font-size:1.1rem">${esc(x.t)}</b><div class="muted">${esc(F.name)}</div></a>`).join(''));shown+=list.length;cnt.textContent=AR(shown)+' من '+AR(total);more.style.display=shown<total?'':'none'};
+  const next=async()=>{if(loaded>=chunks){more.style.display='none';return}loaded++;try{const L=await SHXO(key,loaded);render(L)}catch(e){more.style.display='none'}};
+  more.onclick=next;await next();return}
+ const S=F.series.find(s=>s.id===sid);
+ if(!S){app.innerHTML='<div class="notice">السلسلة غير موجودة.</div>';return}
+ const I={u:F.u,n:'القناة على يوتيوب'};
+ wrapP(esc(S.t),'دروس الشيوخ',`<div class="muted">${esc(F.name)} · ${AR(S.v.length)} مقطع</div>
+ <div class="notice">تُعرض المقاطع من يوتيوب نفسه (مشغّل يوتيوب الرسمي) من قناة الشيخ.</div>
+ <div style="margin:10px 0">${S.v.map(x=>`<a class="card" style="display:block;margin:8px 0" href="sheikh.html?v=${x.v}"><b style="font-family:Amiri;font-size:1.1rem">${esc(x.t)}</b><div class="muted">${esc(F.name)} · ${esc(S.t)}</div></a>`).join('')}</div>
+ <div class="muted">${S.v.length>0?`<a href="${I.u}" target="_blank" rel="noopener">${esc(F.name)} — ${I.n}</a>`:''}</div>
+ <br><a class="btn" href="sheikhs.html">كل دروس الشيوخ</a>`)};
+
 const SHI={'الشيخ محمد عبدالوهاب الطنطاوي':{u:'https://www.youtube.com/channel/UCNlT0Z7KY9xcNT-Ga9mO-Nw',n:'تلاوات الشيخ محمد عبدالوهاب الطنطاوي على يوتيوب',y:'https://www.youtube.com/channel/UCNlT0Z7KY9xcNT-Ga9mO-Nw'},'الشيخ حجاج الهنداوي':{u:'https://www.youtube.com/channel/UC5rfsRLz7kz5EeOfxnzFsaw',n:'تلاوات الشيخ حجاج الهنداوي على يوتيوب',y:'https://www.youtube.com/channel/UC5rfsRLz7kz5EeOfxnzFsaw'},'الشيخ محمد أحمد شبيب':{u:'https://www.youtube.com/channel/UCfQVPxvBSFUunEsWHaIBbew',n:'تلاوات الشيخ محمد أحمد شبيب على يوتيوب',y:'https://www.youtube.com/channel/UCfQVPxvBSFUunEsWHaIBbew'},'الشيخ أمجد سمير':{u:'https://www.amgadsamir.com/',n:'الموقع الرسمي amgadsamir.com',y:'https://www.youtube.com/@amgad_samir'},'الشيخ سمير مصطفى':{u:'https://www.youtube.com/@samirmoustafa',n:'قناة الشيخ الرسمية على يوتيوب',y:'https://www.youtube.com/@samirmoustafa'},'الشيخ محمد الغليظ':{u:'https://www.youtube.com/@mohelghaleez',n:'قناته على يوتيوب (Mohammad Elghaleez)',y:'https://www.youtube.com/@mohelghaleez'},'الشيخ محمد أحمد حسن':{u:'https://www.youtube.com/c/OfficialAzharEG',n:'قناة الأزهر الشريف الرسمية على يوتيوب',y:'https://www.youtube.com/c/OfficialAzharEG'},'الشيخ محمد أيوب عاصف':{u:'https://www.youtube.com/@MohammadAyyubAsif',n:'قناته على يوتيوب (Mohammad Ayyub Asif)',y:'https://www.youtube.com/@MohammadAyyubAsif'}};
-Pages.sheikhs=async(p)=>{const V=await SD();let q=p.get('q')||'',a=p.get('a')||'',g=p.get('g')||'',lim=30;
+Pages.sheikhs=async(p)=>{const V=await SD();const X=await SHXK().catch(()=>({}));const xs=p.get('x'),ss=p.get('s');if(xs&&ss)return SHXSERIES(p,X,xs,ss);let q=p.get('q')||'',a=p.get('a')||'',g=p.get('g')||'',lim=30;
  const names=Object.keys(SHI).filter(n=>V.some(x=>x.a===n&&!x.r));
  const gl=()=>[...new Set(V.filter(x=>!x.r&&(!a||x.a===a)).map(x=>x.g))];
  const draw=()=>{const L=V.filter(x=>!x.r&&(!a||x.a===a)&&(!g||x.g===g)&&(!q||norm(x.t+' '+x.g+' '+x.a).includes(norm(q))));
@@ -226,11 +252,13 @@ Pages.sheikhs=async(p)=>{const V=await SD();let q=p.get('q')||'',a=p.get('a')||'
  <div class="p9row"><input class="field" id="sq" type="search" placeholder="ابحث بالعنوان" value="${esc(q)}" style="flex:1;min-width:0"></div>
  <div class="p9row" style="margin:8px 0"><select class="field" id="sa" style="flex:1;min-width:0"><option value="">كل الشيوخ</option>${names.map(n=>`<option ${n===a?'selected':''} value="${n}">${n} (${AR(V.filter(x=>x.a===n).length)})</option>`).join('')}</select><select class="field" id="sg" style="flex:1;min-width:0"></select></div>
  <div class="muted" id="sn"></div><div id="sl"></div><button class="btn gold" id="sm" style="width:100%;margin:10px 0">عرض المزيد</button>
- <div class="muted">${names.map(n=>`${n}: <a href="${SHI[n].u}" target="_blank" rel="noopener">${SHI[n].n}</a>`).join(' · ')}</div>`);
+ <div class="muted">${names.map(n=>`${n}: <a href="${SHI[n].u}" target="_blank" rel="noopener">${SHI[n].n}</a>`).join(' · ')}</div>${SHXBLOCK(X)}`);
  fillG();draw();
  $('#sq').oninput=e=>{q=e.target.value;lim=30;draw()};$('#sa').onchange=e=>{a=e.target.value;g='';lim=30;fillG();draw()};$('#sg').onchange=e=>{g=e.target.value;lim=30;draw()};$('#sm').onclick=()=>{lim+=30;draw()}};
-Pages.sheikh=async(p)=>{const V=await SD(),x=V.find(y=>y.v===p.get('v'));if(!x){app.innerHTML='<div class="notice">المقطع غير موجود.</div>';return}
- const S=V.filter(y=>y.g===x.g&&y.a===x.a),i=S.indexOf(x),st=LS.get('vidset',{rate:1,auto:true}),I=SHI[x.a];
+Pages.sheikh=async(p)=>{const V=await SD();let x=V.find(y=>y.v===p.get('v'));
+ if(!x){try{const MAP=await SHXM();const mk=MAP&&MAP[p.get('v')];if(mk){const F=await SHXF(mk),S=F.series.find(s=>s.v.some(z=>z.v===p.get('v')));if(S){S.v.forEach(z=>V.push({v:z.v,t:z.t,g:S.t,a:F.name,c:F.name,u:F.u}));x=V.find(y=>y.v===p.get('v'))}}}catch(e){}}
+ if(!x){app.innerHTML='<div class="notice">المقطع غير موجود.</div>';return}
+ const S=V.filter(y=>y.g===x.g&&y.a===x.a),i=S.indexOf(x),st=LS.get('vidset',{rate:1,auto:true}),I=SHI[x.a]||{u:x.u||'https://www.youtube.com',n:'القناة على يوتيوب'};
  wrapP(esc(x.t),x.r?'القرّاء':'دروس الشيوخ',`<div class="muted">${esc(x.a)} · ${esc(x.g)}</div>
  <div class="card" style="margin:10px 0"><div style="position:relative;padding-top:56.25%;background:#000;border-radius:10px;overflow:hidden"><iframe id="yf" src="https://www.youtube-nocookie.com/embed/${x.v}?enablejsapi=1&rel=0&playsinline=1" title="${esc(x.t)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>
  <div class="card"><b>إعدادات الفيديو</b>
