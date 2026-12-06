@@ -41,7 +41,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 <button class="btn" id="menuToggle" aria-label="القائمة">☰</button>
 <nav class="menu" id="menu">${NAV.map(n=>`<a href="${n[0]}" data-p="${n[2]}">${n[1]}</a>`).join('')}</nav>
 <div class="tools"><div class="searchbox"><input id="q" type="search" placeholder="🔍 ابحث في القرآن والسور" autocomplete="off"><div id="sres"></div></div>
-<button class="btn" id="theme" title="الوضع الليلي/النهاري">🌙</button></div></div></header>
+<button class="btn" id="theme" title="الوضع الليلي/النهاري" aria-label="الوضع الليلي/النهاري"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg></button></div></div></header>
 <main id="app"></main>
 <footer id="foot"><div style="font-family:Amiri,serif;font-size:1.15rem;color:var(--gold2);margin:10px 0">هذا العمل صنع لوجه الله وابتغاء مرضاته ولا تنسونا من صالح دعائكم</div><div>إعداد: يوسف راضي</div><div style="margin-top:6px"><a href="about.html">عن الموقع</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="contact.html">تواصل معنا</a></div><div class="muted" style="margin-top:8px">© مَآب — النص القرآني: مصحف المدينة (رواية حفص) عبر Al Quran Cloud، التفسير: التفسير الميسر (مجمع الملك فهد). التلاوات تُبثّ مباشرة من mp3quran.net. الأحاديث: Hadith API (sunnah.com). الأذكار: حصن المسلم.</div></footer>
 <div id="toast"></div><div id="queue"></div>
@@ -50,7 +50,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 <div class="prog"><span id="pCur">0:00</span><input type="range" id="pSeek" min="0" max="1000" value="0"><span id="pDur">0:00</span></div>
 <div class="ctl"><span>🔊</span><input class="vol" type="range" id="pVol" min="0" max="1" step=".05" value="1"><select class="field" id="pRate" style="min-width:0;padding:4px 6px"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select><button class="btn" id="pList">☰ القائمة</button></div></div></div>`);
 const app=$('#app');
-function applyTheme(){document.body.classList.toggle('light',LS.get('theme','light')==='light');$('#theme').textContent=LS.get('theme','light')==='light'?'🌙':'☀️'}
+function applyTheme(){const lt=LS.get('theme','light')==='light';document.body.classList.toggle('light',lt);$('#theme').innerHTML=lt?'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>':'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>'}
 $('#theme').onclick=()=>{LS.set('theme',LS.get('theme','light')==='light'?'dark':'light');applyTheme()};applyTheme();
 
 /* ---------- user preferences (Settings) ---------- */
