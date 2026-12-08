@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "muezzins": [
+    {
+      "id": "sabah",
+      "name": "أذان صباح فخري",
+      "country": "سوريا",
+      "mosque": "",
+      "license": "ملك عام",
+      "credit": "صباح فخري",
+      "page": "https://commons.wikimedia.org/wiki/File:Call_to_prayer_by_Sabah_Fakhry.mp3",
+      "url": "https://youssefjooaz09-byte.github.io/amal-liakhirtak/audio/adhan/adhan_sabah.ogg"
+    },
+    {
+      "id": "beautiful",
+      "name": "أذان ٢",
+      "country": "غير محدد",
+      "mosque": "",
+      "license": "CC0",
+      "credit": "Adam-synagda",
+      "page": "https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg",
+      "url": "https://youssefjooaz09-byte.github.io/amal-liakhirtak/audio/adhan/adhan_beautiful.ogg"
+    },
+    {
+      "id": "aaqib",
+      "name": "أذان عاقب عزيز",
+      "country": "غير محدد",
+      "mosque": "",
+      "license": "CC BY-SA 4.0",
+      "credit": "Atcovi (تسجيل: Aaqib Azeez)",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3",
+      "url": "https://youssefjooaz09-byte.github.io/amal-liakhirtak/audio/adhan/adhan_aaqib.ogg"
+    },
+    {
+      "id": "azan",
+      "name": "أذان ٣",
+      "country": "غير محدد",
+      "mosque": "",
+      "license": "CC BY-SA 4.0",
+      "credit": "Andrewler",
+      "page": "https://commons.wikimedia.org/wiki/File:Azan.ogg",
+      "url": "https://youssefjooaz09-byte.github.io/amal-liakhirtak/audio/adhan/adhan_azan.ogg"
+    },
+    {
+      "id": "haram_fajr",
+      "name": "أذان المسجد الحرام (الفجر)",
+      "country": "السعودية",
+      "mosque": "المسجد الحرام",
+      "license": "CC BY 3.0",
+      "credit": "Seyfula Islam",
+      "page": "https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm",
+      "url": "https://youssefjooaz09-byte.github.io/amal-liakhirtak/audio/adhan/adhan_haram_fajr.ogg"
+    },
+    {
+      "id": "haram_maghrib",
+      "name": "أذان المسجد الحرام (المغرب)",
+      "country": "السعودية",
+      "mosque": "المسجد الحرام",
+      "license": "CC BY 3.0",
+      "credit": "3omar Faruq",
+      "page": "https://commons.wikimedia.org/wiki/File:Maghrib_Adhan_at_the_Masjid_al_Haram,_Mecca_-_25_Feb,_2012.webm",
+      "url": "https://youssefjooaz09-byte.github.io/amal-liakhirtak/audio/adhan/adhan_haram_maghrib.ogg"
+    },
+    {
+      "id": "nabawi",
+      "name": "أذان المسجد النبوي",
+      "country": "السعودية",
+      "mosque": "المسجد النبوي",
+      "license": "CC BY 3.0",
+      "credit": "ejaz215",
+      "page": "https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg",
+      "url": "https://youssefjooaz09-byte.github.io/amal-liakhirtak/audio/adhan/adhan_nabawi.ogg"
+    },
+    {
+      "id": "hassan2",
+      "name": "أذان مسجد الحسن الثاني",
+      "country": "المغرب",
+      "mosque": "مسجد الحسن الثاني",
+      "license": "CC BY-SA 4.0",
+      "credit": "Fraguando",
+      "page": "https://commons.wikimedia.org/wiki/File:Llamada_a_oración_Mezquita_Hassan_II.wav",
+      "url": "https://youssefjooaz09-byte.github.io/amal-liakhirtak/audio/adhan/adhan_hassan2.ogg"
+    }
+  ]
+}
