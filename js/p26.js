@@ -14,7 +14,7 @@ const btn=(extra)=>`<a class="btn gold dlbtn" href="${APK}" download="maab-app.a
 const metaHTML=async()=>{try{const r=await fetch(META,{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();
  const mb=j.sizeBytes?(j.sizeBytes/1048576).toFixed(1):'';
  return `الإصدار ${AR(j.versionName||'')}${mb?' · '+AR(mb)+' م.ب':''} · أندرويد ٧٫٠ وأحدث`}catch(e){return 'أندرويد ٧٫٠ وأحدث'}};
-const box=`<div class="dlbox"><h3>تطبيق مَآب لأندرويد</h3><div class="muted">القرآن والتفسير والأحاديث والأذكار والتلاوات في تطبيق واحد على موبايلك، بلا حساب ولا إعلانات.</div><div class="toolbar" style="margin-top:10px">${btn()}<a class="btn" href="app.html">تفاصيل التطبيق</a></div><div class="dlmeta" id="dlm1">—</div><div class="dlnote">${NOTE}</div></div>`;
+const box=`<div class="dlbox"><h3>تطبيق رشاد لأندرويد</h3><div class="muted">القرآن والتفسير والأحاديث والأذكار والتلاوات في تطبيق واحد على موبايلك، بلا حساب ولا إعلانات.</div><div class="toolbar" style="margin-top:10px">${btn()}<a class="btn" href="app.html">تفاصيل التطبيق</a></div><div class="dlmeta" id="dlm1">—</div><div class="dlnote">${NOTE}</div></div>`;
 /* header link */
 const m=document.getElementById('menu');
 if(m&&!m.querySelector('a[href="app.html"]'))m.insertAdjacentHTML('beforeend','<a href="app.html" data-p="app" style="color:var(--gold,#DDC99D);font-weight:700">نزّل التطبيق</a>');
@@ -35,8 +35,8 @@ if(Pages&&Pages.home){
 }
 /* standalone page */
 Pages.app=async()=>{
- app.innerHTML=crumbs([['التطبيق']])+`<h2 class="sec">تطبيق مَآب لأندرويد</h2>
- <div class="dlbox"><h3>نزّل التطبيق</h3><div class="muted">تطبيق مَآب على موبايلك: القرآن والتفسير والأحاديث والأذكار والمواقيت والتلاوات، بلا حساب ولا إعلانات ولا اشتراكات.</div>
+ app.innerHTML=crumbs([['التطبيق']])+`<h2 class="sec">تطبيق رشاد لأندرويد</h2>
+ <div class="dlbox"><h3>نزّل التطبيق</h3><div class="muted">تطبيق رشاد على موبايلك: القرآن والتفسير والأحاديث والأذكار والمواقيت والتلاوات، بلا حساب ولا إعلانات ولا اشتراكات.</div>
  <div class="toolbar" style="margin-top:12px">${btn()}</div><div class="dlmeta" id="dlm2">—</div><div class="dlnote">${NOTE}</div></div>
  <div class="card"><h3 style="margin:0 0 8px">قبل التثبيت</h3><ul style="margin:0;padding-inline-start:20px;line-height:2">
   <li>الملف بصيغة APK، فممكن هاتفك يطلب منك السماح بتثبيت التطبيقات من هذا المصدر.</li>
