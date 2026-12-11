@@ -161,7 +161,7 @@ Pages.library=async()=>{app.innerHTML=crumbs([['المكتبة']])+`<h2 class="s
  <div class="card" style="margin:10px 0"><h3>كتب التفسير</h3><div class="muted">التفسير الميسر (مجمع الملك فهد)، تفسير السعدي، تفسير ابن كثير، تفسير الطبري (مستودع spa5k/tafsir_api). <a href="tafsir.html">افتح</a></div></div>
  <div class="card" style="margin:10px 0"><h3>كتب الحديث</h3><div class="muted">صحيح البخاري، صحيح مسلم، سنن أبي داود، جامع الترمذي، سنن النسائي، سنن ابن ماجه، موطأ مالك، الأربعون النووية، الأربعون القدسية (Hadith API لـ fawazahmed0). <a href="hadith.html">افتح</a></div></div>
  <div class="card" style="margin:10px 0"><h3>الأذكار والأدعية</h3><div class="muted">حصن المسلم (Adhkar-json) وأدعية قرآنية من نص المصحف. <a href="azkar.html">الأذكار</a> · <a href="duas.html">الأدعية</a></div></div>
- <div class="card" style="margin:10px 0"><h3>قصص الأنبياء لابن كثير</h3><div class="muted">نص كتاب كامل (جزءان) من ويكي مصدر العربية، رخصة الترميز CC BY-SA 4.0. <a href="qisas.html">افتح</a></div></div>
+ <div class="card" style="margin:10px 0"><h3>قصص الأنبياء لابن كثير</h3><div class="muted">نص كتاب كامل (جزءان) من ويكي مصدر العربية، رخصة الترميز CC BY-SA 4.0. والنسخة المسموعة حكايات محكية بالعامية المصرية مبنية على نفس النص، من غير إضافة محتوى من برّه. <a href="qisas.html">افتح</a></div></div>
  <div class="card" style="margin:10px 0"><h3>أسماء الله الحسنى</h3><div class="muted">api.aladhan.com. <a href="names-of-allah.html">افتح</a></div></div>
  <div class="muted" style="margin-top:10px">لا توجد كتب إضافية مضمّنة. أي كتاب يُضاف لاحقًا يلزم أن يكون له مصدر ورخصة موثقان.</div>`};
 /* prophets: verses + integrated tafsir + Bukhari "Ahadith al-Anbiya" */
