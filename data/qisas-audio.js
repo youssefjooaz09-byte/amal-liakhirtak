@@ -1,6 +1,6 @@
 /* قصص الأنبياء — الصوت. مدة كل جزء بالثواني، مقاسة من الملف النهائي. */
 window.QISAS_AUDIO={
- order:["adam","idris","nuh","hud","salih","lut","shuayb","ibrahim","yusuf"],
+ order:["adam","idris","nuh","hud","salih","lut","shuayb","ibrahim","yusuf","ismail","ishaq","ayyub","dhulkifl","rass","yasin","yunus"],
  stories:{
   adam:{name:"سيدنا آدم عليه السلام",secs:[0,1,2,3,4],parts:[
    {f:"audio/qisas/adam/01.mp3",d:93.00},
@@ -102,7 +102,37 @@ window.QISAS_AUDIO={
    {f:"audio/qisas/yusuf/29.mp3",d:44.72},
    {f:"audio/qisas/yusuf/30.mp3",d:39.16},
    {f:"audio/qisas/yusuf/31.mp3",d:51.76},
-   {f:"audio/qisas/yusuf/32.mp3",d:33.40}]}
+   {f:"audio/qisas/yusuf/32.mp3",d:33.40}]},
+  ismail:{name:"سيدنا إسماعيل عليه السلام",secs:[29],parts:[
+   {f:"audio/qisas/ismail/01.mp3",d:59.40},
+   {f:"audio/qisas/ismail/02.mp3",d:82.20},
+   {f:"audio/qisas/ismail/03.mp3",d:67.08}]},
+  ishaq:{name:"سيدنا إسحاق عليه السلام",secs:[30],parts:[
+   {f:"audio/qisas/ishaq/01.mp3",d:54.12},
+   {f:"audio/qisas/ishaq/02.mp3",d:36.60},
+   {f:"audio/qisas/ishaq/03.mp3",d:66.80},
+   {f:"audio/qisas/ishaq/04.mp3",d:53.76},
+   {f:"audio/qisas/ishaq/05.mp3",d:56.00}]},
+  ayyub:{name:"سيدنا أيوب عليه السلام",secs:[33],parts:[
+   {f:"audio/qisas/ayyub/01.mp3",d:48.04},
+   {f:"audio/qisas/ayyub/02.mp3",d:46.84},
+   {f:"audio/qisas/ayyub/03.mp3",d:53.12},
+   {f:"audio/qisas/ayyub/04.mp3",d:58.12},
+   {f:"audio/qisas/ayyub/05.mp3",d:51.68}]},
+  dhulkifl:{name:"سيدنا ذو الكفل عليه السلام",secs:[34],parts:[
+   {f:"audio/qisas/dhulkifl/01.mp3",d:38.28},
+   {f:"audio/qisas/dhulkifl/02.mp3",d:82.64}]},
+  rass:{name:"أصحاب الرس",secs:[36],parts:[
+   {f:"audio/qisas/rass/01.mp3",d:51.40},
+   {f:"audio/qisas/rass/02.mp3",d:60.92}]},
+  yasin:{name:"أصحاب القرية (يس)",secs:[37],parts:[
+   {f:"audio/qisas/yasin/01.mp3",d:66.16},
+   {f:"audio/qisas/yasin/02.mp3",d:60.76}]},
+  yunus:{name:"سيدنا يونس عليه السلام",secs:[38,39],parts:[
+   {f:"audio/qisas/yunus/01.mp3",d:44.76},
+   {f:"audio/qisas/yunus/02.mp3",d:50.04},
+   {f:"audio/qisas/yunus/03.mp3",d:67.92},
+   {f:"audio/qisas/yunus/04.mp3",d:56.24}]}
  },
- bySec:{0:"adam",1:"adam",2:"adam",3:"adam",4:"adam",5:"idris",6:"nuh",7:"nuh",8:"nuh",9:"nuh",10:"hud",11:"salih",12:"salih",13:"ibrahim",14:"ibrahim",15:"ibrahim",16:"ibrahim",17:"ibrahim",18:"ibrahim",26:"lut",27:"shuayb",31:"yusuf",32:"yusuf"}
+ bySec:{0:"adam",1:"adam",2:"adam",3:"adam",4:"adam",5:"idris",6:"nuh",7:"nuh",8:"nuh",9:"nuh",10:"hud",11:"salih",12:"salih",13:"ibrahim",14:"ibrahim",15:"ibrahim",16:"ibrahim",17:"ibrahim",18:"ibrahim",26:"lut",27:"shuayb",31:"yusuf",32:"yusuf",29:"ismail",30:"ishaq",33:"ayyub",34:"dhulkifl",36:"rass",37:"yasin",38:"yunus",39:"yunus"}
 };
