@@ -31,7 +31,7 @@ window.QISAS_AUDIO={
    {f:"audio/qisas/shuayb/01.mp3",d:97.04},
    {f:"audio/qisas/shuayb/02.mp3",d:94.92},
    {f:"audio/qisas/shuayb/03.mp3",d:33.68}]},
-  ibrahim:{name:"سيدنا إبراهيم عليه السلام",secs:[13,14,15,16,17,18],parts:[   {f:"audio/qisas/ibrahim/01.mp3",d:56.32},
+  ibrahim:{name:"سيدنا إبراهيم عليه السلام",secs:[13,14,15,16,17,18,19,20,21,22,23,24,25],parts:[   {f:"audio/qisas/ibrahim/01.mp3",d:56.32},
    {f:"audio/qisas/ibrahim/02.mp3",d:37.84},
    {f:"audio/qisas/ibrahim/03.mp3",d:54.16},
    {f:"audio/qisas/ibrahim/04.mp3",d:44.16},
@@ -180,5 +180,5 @@ window.QISAS_AUDIO={
    {f:"audio/qisas/musa/44.mp3",d:49.94},
    {f:"audio/qisas/musa/45.mp3",d:58.46}]}
  },
- bySec:{40:"musa",41:"musa",42:"musa",43:"musa",44:"musa",45:"musa",46:"musa",47:"musa",48:"musa",49:"musa",50:"musa",51:"musa",52:"musa",53:"musa",0:"adam",1:"adam",2:"adam",3:"adam",4:"adam",5:"idris",6:"nuh",7:"nuh",8:"nuh",9:"nuh",10:"hud",11:"salih",12:"salih",13:"ibrahim",14:"ibrahim",15:"ibrahim",16:"ibrahim",17:"ibrahim",18:"ibrahim",26:"lut",27:"shuayb",31:"yusuf",32:"yusuf",29:"ismail",30:"ishaq",33:"ayyub",34:"dhulkifl",36:"rass",37:"yasin",38:"yunus",39:"yunus"}
+ bySec:{40:"musa",41:"musa",42:"musa",43:"musa",44:"musa",45:"musa",46:"musa",47:"musa",48:"musa",49:"musa",50:"musa",51:"musa",52:"musa",53:"musa",0:"adam",1:"adam",2:"adam",3:"adam",4:"adam",5:"idris",6:"nuh",7:"nuh",8:"nuh",9:"nuh",10:"hud",11:"salih",12:"salih",13:"ibrahim",14:"ibrahim",15:"ibrahim",16:"ibrahim",17:"ibrahim",18:"ibrahim",26:"lut",27:"shuayb",31:"yusuf",32:"yusuf",29:"ismail",30:"ishaq",33:"ayyub",34:"dhulkifl",36:"rass",37:"yasin",38:"yunus",39:"yunus",19:"ibrahim",20:"ibrahim",21:"ibrahim",22:"ibrahim",23:"ibrahim",24:"ibrahim",25:"ibrahim"}
 };
