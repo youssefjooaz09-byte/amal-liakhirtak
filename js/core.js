@@ -43,7 +43,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 <div class="tools"><div class="searchbox"><input id="q" type="search" placeholder="🔍 ابحث في القرآن والسور" autocomplete="off"><div id="sres"></div></div>
 <button class="btn" id="theme" title="الوضع الليلي/النهاري" aria-label="الوضع الليلي/النهاري"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg></button></div></div></header>
 <main id="app"></main>
-<footer id="foot"><div style="font-family:Amiri,serif;font-size:1.15rem;color:var(--gold2);margin:10px 0">هذا العمل صنع لوجه الله وابتغاء مرضاته ولا تنسونا من صالح دعائكم</div><div>إعداد: يوسف راضي</div><div style="margin-top:6px"><a href="about.html">عن الموقع</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="contact.html">تواصل معنا</a></div><div class="muted" style="margin-top:8px">© مَآب — النص القرآني: مصحف المدينة (رواية حفص) عبر Al Quran Cloud، التفسير: التفسير الميسر (مجمع الملك فهد). التلاوات تُبثّ مباشرة من mp3quran.net. الأحاديث: Hadith API (sunnah.com). الأذكار: حصن المسلم.</div></footer>
+<footer id="foot"><div style="font-family:Amiri,serif;font-size:1.15rem;color:var(--gold2);margin:10px 0">هذا العمل صنع لوجه الله وابتغاء مرضاته ولا تنسونا من صالح دعائكم</div><div>إعداد: يوسف راضي</div><div class="muted" id="visitsRow" style="margin-top:8px;display:none"><span id="visitsCount"></span> زائر<span id="dlWrap" style="display:none"> · <span id="dlCount"></span> تحميل</span></div><div style="margin-top:6px"><a href="about.html">عن الموقع</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="contact.html">تواصل معنا</a></div><div class="muted" style="margin-top:8px">© مَآب — النص القرآني: مصحف المدينة (رواية حفص) عبر Al Quran Cloud، التفسير: التفسير الميسر (مجمع الملك فهد). التلاوات تُبثّ مباشرة من mp3quran.net. الأحاديث: Hadith API (sunnah.com). الأذكار: حصن المسلم.</div></footer>
 <div id="toast"></div><div id="queue"></div>
 <div id="player"><div class="in"><div class="art">🕌</div><div class="meta"><b id="pTitle">اختر سورة للاستماع</b><span id="pSub">—</span></div>
 <div class="ctl"><button class="btn" id="pPrev" title="السورة السابقة">⏮</button><button class="btn gold" id="pPlay" title="تشغيل/إيقاف">▶</button><button class="btn" id="pNext" title="السورة التالية">⏭</button><button class="btn" id="pRestart" title="من البداية">↺</button><button class="btn" id="pDl" title="تنزيل هذه السورة بصوت القارئ إلى جهازك">⬇ تنزيل</button><button class="btn" id="pRep" title="وضع التشغيل: متتابع، تكرار السورة، تكرار الكل">🔁</button></div>
@@ -237,4 +237,44 @@ window.__amal={P,playSurah,au};window.AmalAPI={Pages,app,$,$$,LS,AR,esc,norm,loa
 if(window.AmalExtra)window.AmalExtra(window.AmalAPI);
 if(LS.get('resume',false)&&parse(location.href).page==='home'&&!sessionStorage.getItem('amal_resumed')){sessionStorage.setItem('amal_resumed','1');const l=LS.get('last',null);if(l&&l.s&&l.a){const h=`surah.html?s=${l.s}&a=${l.a}#a${l.a}`;history.replaceState(null,'',h);route(location.href,false)}else route(location.href,false)}else{sessionStorage.setItem('amal_resumed','1');route(location.href,false)}
 setTimeout(kaSync,1500);
+})();
+
+/* --- زوار الموقع (عدّاد خارجي، بيختفي بهدوء لو الخدمة وقعت) --- */
+(function(){
+  var NS='maab-site', API='https://abacus.jasoncameron.dev';
+  function fmt(n){ try{ return Number(n).toLocaleString('ar-EG'); }catch(e){ return String(n); } }
+  function fetchJSON(url){
+    if(!window.fetch) return Promise.reject(new Error('no fetch'));
+    var ctl=('AbortController' in window)?new AbortController():null;
+    var to=ctl?setTimeout(function(){ctl.abort();},4500):null;
+    var opt=ctl?{signal:ctl.signal,cache:'no-store'}:{cache:'no-store'};
+    return fetch(url,opt).then(function(r){ if(to)clearTimeout(to); if(!r.ok) throw new Error('bad'); return r.json(); });
+  }
+  function setText(id,val){
+    var el=document.getElementById(id); if(!el) return;
+    el.textContent=fmt(val); var row=document.getElementById('visitsRow'); if(row) row.style.display='';
+  }
+  function ready(fn){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn); else fn(); }
+  ready(function(){
+    var path=location.pathname, home=/index\.html$/.test(path)||/\/$/.test(path);
+    var counted=false; try{ counted=sessionStorage.getItem('amal_visit_counted')==='1'; }catch(e){}
+    var pv;
+    if(home && !counted){
+      pv=fetchJSON(API+'/hit/'+NS+'/visits');
+      pv.then(function(){ try{ sessionStorage.setItem('amal_visit_counted','1'); }catch(e){} }).catch(function(){});
+    }else{
+      pv=fetchJSON(API+'/get/'+NS+'/visits');
+    }
+    pv.then(function(d){ if(d && typeof d.value==='number') setText('visitsCount',d.value); }).catch(function(){});
+    if(/app\.html$/.test(path)){
+      fetchJSON(API+'/get/'+NS+'/apk').then(function(d){
+        if(d && typeof d.value==='number'){ setText('dlCount',d.value); var w=document.getElementById('dlWrap'); if(w) w.style.display=''; }
+      }).catch(function(){});
+    }
+    document.addEventListener('click',function(e){
+      var a=e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if(!a) return;
+      if(/\.apk(\?|$)/i.test(a.getAttribute('href')||'')){ fetchJSON(API+'/hit/'+NS+'/apk').catch(function(){}); }
+    },true);
+  });
 })();
