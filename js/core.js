@@ -241,7 +241,7 @@ setTimeout(kaSync,1500);
 
 /* --- زوار الموقع (عدّاد خارجي، بيختفي بهدوء لو الخدمة وقعت) --- */
 (function(){
-  var NS='maab-visitors', API='https://abacus.jasoncameron.dev';
+  var NS='maab-live', API='https://abacus.jasoncameron.dev';
   function fmt(n){ try{ return Number(n).toLocaleString('ar-EG'); }catch(e){ return String(n); } }
   function fetchJSON(url){
     if(!window.fetch) return Promise.reject(new Error('no fetch'));
