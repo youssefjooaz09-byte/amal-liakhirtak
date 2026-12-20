@@ -253,7 +253,11 @@ setTimeout(kaSync,1500);
   function ready(fn){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn); else fn(); }
   ready(function(){
     var row=document.getElementById('visitsRow');
-    fetchJSON(API+'/hit/'+NS+'/visits').then(function(d){
+    var KEY='amal_visit_at', WINDOW=30*60*1000, last=0;
+    try{ last=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){}
+    var isNew = (Date.now()-last) > WINDOW;
+    if(isNew){ try{ localStorage.setItem(KEY, String(Date.now())); }catch(e){} }
+    fetchJSON(API+'/'+(isNew?'hit':'get')+'/'+NS+'/visits').then(function(d){
       if(d && typeof d.value==='number'){
         var c=document.getElementById('visitsCount'); if(c) c.textContent=fmt(d.value);
         if(row) row.style.display='inline-flex';
