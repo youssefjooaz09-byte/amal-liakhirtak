@@ -201,6 +201,7 @@
     const f = $('#foot');
     if (!f || f.dataset.mb) return;
     f.dataset.mb = '1';
+    const keepVisits = document.getElementById('visitsRow');
     f.innerHTML =
       '<div class="mb-foot">' +
         '<div class="mb-brand"><div class="n">' + MB.name + '</div>' +
@@ -215,7 +216,10 @@
           '<a href="https://youssefjooaz09-byte.github.io/basair/basair-latest.apk">تحميل التطبيق</a>' +
           '<a href="sources.html">مصادر المحتوى</a></div>' +
       '</div>' +
-      '<div class="mb-credits"><div>© ' + MB.name + ' — إعداد: يوسف راضي</div></div>';
+      '<div class="mb-credits"><div>© ' + MB.name + ' — إعداد: يوسف راضي</div>' +
+        '<div id="mbVisitSlot" style="margin-top:10px"></div></div>';
+    const slot = document.getElementById('mbVisitSlot');
+    if (keepVisits && slot) slot.appendChild(keepVisits);
   }
 
   /* ---------- 6. homepage composition ---------- */
