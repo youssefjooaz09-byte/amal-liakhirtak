@@ -153,17 +153,18 @@
     mega.addEventListener('mouseenter', () => openMega(true));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') openMega(false); });
 
-    // theme toggle (same storage key as core)
+    // theme toggle: core.js already wires #theme (storage + icon). نضيف بس تحديث meta/color-scheme
     const theme = $('#theme', bar);
-    if (theme) {
-      theme.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/><circle cx="12" cy="12" r="1"/></svg>';
-      theme.addEventListener('click', () => {
-        const lt = !document.body.classList.contains('light');
-        document.body.classList.toggle('light', lt);
-        try { localStorage.setItem('theme', lt ? 'light' : 'dark'); } catch (e) {}
+    if (theme && !theme.dataset.mbSync) {
+      theme.dataset.mbSync = '1';
+      const sync = () => {
+        const lt = document.body.classList.contains('light');
         document.documentElement.style.colorScheme = lt ? 'light' : 'dark';
-        const meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', lt ? '#F7F3EB' : '#1F1C17');
-      });
+        const meta = $('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', lt ? '#F7F3EB' : '#1F1C17');
+      };
+      theme.addEventListener('click', () => setTimeout(sync, 0));
+      sync();
     }
     const bnav = document.getElementById('bnav');
     if (bnav && !bnav.querySelector('a[href="allsections.html"]')) {
