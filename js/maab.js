@@ -15,7 +15,7 @@
   window.MAAB = MB;
 
   /* ---------- 2. section model (real pages only) ---------- */
-  const I = {
+  const I_OLD = {
     home: '<path d="M4 20v-7h16v7"/><path d="M7 13c0-3 2-5 5-7 3 2 5 4 5 7"/><path d="M12 3v3"/>',
     quran: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>',
     hadith: '<path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/><path d="M8 13h8M8 17h5"/>',
@@ -32,19 +32,50 @@
     settings: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6L18 18M18 6l-1.4 1.4M7.4 16.6L6 18"/>',
     about: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v6"/><path d="M12 7.6h.01"/>'
   };
-  const SECTIONS = [
-    ['quran', 'القرآن الكريم', 'السور الـ١١٤ والتفسير والتلاوات', 'quran.html'],
-    ['hadith', 'السنة النبوية', 'حديث اليوم وتصفح المصادر والدرجة', 'hadith.html'],
-    ['azkar', 'العبادات والأذكار', 'أذكار الصباح والمساء والأدعية', 'azkar.html'],
-    ['library', 'المكتبة الإسلامية', 'كتب ومجالس علم ومقالات', 'library.html'],
-    ['quiz', 'المعرفة والمسابقات', 'أسئلة ومستويات ونتائج', 'quiz.html'],
-    ['audio', 'القصص والمحتوى الصوتي', 'قصص الأنبياء والأناشيد والابتهالات', 'qisas.html'],
-    ['diwan', 'ديوان مآب', 'قصائد ونصوص أدبية', 'journal.html'],
-    ['act', 'الأنشطة والتحديات', 'تحديات يومية وإنجازات', 'activities.html'],
-    ['ramadan', 'شهر رمضان', 'عد تنازلي وفعاليات الشهر', 'zad.html'],
-    ['salah', 'مواقيت الصلاة', 'المواقيت والقبلة والأذان', 'salah.html'],
-    ['home', 'الرئيسية', 'الواجهة الرئيسية', 'index.html']
+  /* Lucide-style line icons (24x24, stroke) — one per section, no emoji */
+  const IC = {
+    quran: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    hadith: '<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',
+    azkar: '<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12z"/>',
+    salah: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    library: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
+    majalis: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+    quiz: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>',
+    qisas: '<path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 8h2"/><path d="M6 12h2"/>',
+    anasheed: '<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>',
+    diwan: '<path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>',
+    act: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+    ramadan: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/>',
+    home: '<path d="M4 20v-7h16v7"/><path d="M7 13c0-3 2-5 5-7 3 2 5 4 5 7"/><path d="M12 3v3"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+    fav: '<path d="M12 4.5l2.3 4.8 5.2.7-3.8 3.6.9 5.1L12 16.3 7.4 18.7l.9-5.1L4.5 10l5.2-.7z"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6L18 18M18 6l-1.4 1.4M7.4 16.6L6 18"/>',
+    about: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v6"/><path d="M12 7.6h.01"/>'
+  };
+  /* 4 groups / 12 sections — exactly the order requested */
+  const GROUPS = [
+    ['العبادة والذكر', '01', [
+      ['quran', 'القرآن الكريم', 'السور الـ١١٤ والتفسير والتلاوات', 'quran.html'],
+      ['hadith', 'السنة النبوية', 'المصنفات والمصدر والدرجة', 'hadith.html'],
+      ['azkar', 'الأذكار والأدعية', 'أذكار الصباح والمساء والأدعية', 'azkar.html'],
+      ['salah', 'مواقيت الصلاة', 'المواقيت والقبلة والأذان', 'salah.html']
+    ]],
+    ['العلم والمعرفة', '02', [
+      ['library', 'المكتبة الإسلامية', 'كتب ومقالات ومراجع', 'library.html'],
+      ['majalis', 'مجالس العلم', 'دروس ومجالس علمية', 'majalis.html'],
+      ['quiz', 'المعرفة الإسلامية والمسابقات', 'أسئلة ومستويات ونتائج', 'quiz.html']
+    ]],
+    ['المحتوى الإسلامي', '03', [
+      ['qisas', 'القصص الإسلامية', 'قصص الأنبياء والسيرة', 'qisas.html'],
+      ['anasheed', 'الأناشيد والابتهالات', 'أناشيد وابتهالات صوتية', 'ibtihalat.html'],
+      ['diwan', 'ديوان مآب والقصائد', 'قصائد ونصوص أدبية', 'journal.html']
+    ]],
+    ['التفاعل والمواسم', '04', [
+      ['act', 'الأنشطة والتحديات', 'تحديات يومية وإنجازات', 'activities.html'],
+      ['ramadan', 'شهر رمضان', 'عد تنازلي وفعاليات الشهر', 'zad.html']
+    ]]
   ];
+  const SECTIONS = GROUPS.reduce((a, g) => a.concat(g[2]), []);
   const PAGES = [
     ['search', 'البحث الشامل', 'ابحث في الموقع كله', 'search.html'],
     ['fav', 'المفضلة', 'ما حفظته للرجوع إليه', 'favorites.html'],
@@ -53,15 +84,14 @@
   ];
   const NAV = [
     ['index.html', 'الرئيسية', 'home'],
-    ['quran.html', 'القرآن', 'quran'],
-    ['hadith.html', 'السنة', 'hadith'],
-    ['azkar.html', 'الأذكار', 'azkar'],
+    ['quran.html', 'القرآن الكريم', 'quran'],
     ['library.html', 'المكتبة', 'library'],
-    ['salah.html', 'المواقيت', 'salah']
+    ['azkar.html', 'الأذكار', 'azkar'],
+    ['salah.html', 'مواقيت الصلاة', 'salah']
   ];
   const svg = (k, s) => '<svg viewBox="0 0 24 24" width="' + (s || 20) + '" height="' + (s || 20) +
     '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    (I[k] || '') + '</svg>';
+    (IC[k] || IC.home) + '</svg>';
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -100,8 +130,8 @@
     }
     const menu = $('#menu', bar);
     if (menu) {
-      menu.innerHTML = NAV.map(n => '<a href="' + n[0] + '" data-p="' + n[2] + '">' + n[1] + '</a>').join('') +
-        '<a href="allsections.html" class="cta" id="mbAll" aria-haspopup="true">الأقسام</a>';
+      menu.innerHTML = NAV.map(n => '<a href="' + n[0] + '" data-p="' + n[2] + '">' + svg(n[2], 15) + n[1] + '</a>').join('') +
+        '<a href="allsections.html" class="cta" id="mbAll" aria-haspopup="true">' + svg('home', 15) + 'جميع الأقسام</a>';
     }
     // mega menu panel
     const mega = document.createElement('div');
@@ -215,7 +245,7 @@
         '</div>' +
         '<div class="mb-stats">' +
           '<div><b>١١٤</b><span>سورة</span></div>' +
-          '<div><b>١١</b><span>قسمًا</span></div>' +
+          '<div><b>١٢</b><span>قسمًا</span></div>' +
           '<div><b>٥</b><span>مواقيت</span></div>' +
           '<div><b>٢٤</b><span>ساعة</span></div>' +
         '</div>' +
@@ -225,18 +255,26 @@
     '</div></section>';
   }
 
+  function cardHTML(sec, i) {
+    return '<a class="mb-tile mb-scard" href="' + sec[3] + '" data-sec="' + sec[0] + '" data-mb-rv data-d="' + (i % 4) + '">' +
+      '<span class="ic">' + svg(sec[0], 24) + '</span>' +
+      '<b>' + sec[1] + '</b><span>' + sec[2] + '</span>' +
+      '<span class="go">' + svg('home', 14) + '</span></a>';
+  }
+  function groupsHTML() {
+    return GROUPS.map(g =>
+      '<div class="mb-sgroup">' +
+        '<div class="mb-sgroup-h"><span class="mb-gnum">' + g[1] + '</span><h3>' + g[0] + '</h3><span class="mb-rule"></span></div>' +
+        '<div class="mb-grid g4">' + g[2].map(cardHTML).join('') + '</div>' +
+      '</div>').join('');
+  }
   function quickHTML() {
     return '<section class="mb-sec" id="mbQuick"><div class="mb-sec-head"><div class="l">' +
       '<div class="mb-num">01 — الأقسام</div>' +
-      '<h2>أحد عشر قسمًا، كل قسم بعالمه</h2>' +
-      '<p>من المصحف إلى الديوان: كل قسم صفحة مستقلة بتصميم يناسب محتواه، ضمن هوية واحدة.</p>' +
-      '</div><a class="mb-more" href="allsections.html">كل الأقسام</a></div>' +
-      '<div class="mb-grid g4">' +
-      SECTIONS.slice(0, 10).map((s, i) =>
-        '<a class="mb-tile" href="' + s[3] + '" data-mb-rv data-d="' + (i % 5) + '">' +
-        '<span class="ic">' + svg(s[0], 21) + '</span><b>' + s[1] + '</b><span>' + s[2] + '</span>' +
-        '<span class="go">افتح القسم ' + svg('home', 13) + '</span></a>').join('') +
-      '</div></section>';
+      '<h2>اكتشف عالم مآب</h2>' +
+      '<p>اثنا عشر قسمًا في أربع مجموعات: العبادة والذكر، العلم والمعرفة، المحتوى الإسلامي، والتفاعل والمواسم.</p>' +
+      '</div><a class="mb-more" href="allsections.html">جميع الأقسام</a></div>' +
+      groupsHTML() + '</section>';
   }
 
   function enhanceHome() {
@@ -321,7 +359,7 @@
       if (!txt) return;            // صفحة بدون عنوان معروف: نسيها كما هي
       t = [txt, ''];
     }
-    if (p === 'allsections') regroupAllSections();
+    if (p === 'allsections') buildSectionsPage();
     const head = document.createElement('header');
     head.className = 'mb-page-head';
     head.setAttribute('data-mb-rv', '');
@@ -354,38 +392,41 @@
     [/رمضان/, 9],
     [/الأدوات|الإعدادات|أخرى/, 10]
   ];
-  function regroupAllSections() {
+  function buildSectionsPage() {
     const app = $('#app');
     if (!app || app.dataset.mbAs) return;
     const groups = $$('#app .as-grp', app);
     if (!groups.length) return;
     app.dataset.mbAs = '1';
-    const rank = g => {
-      const t = (g.querySelector('h3') || g).textContent.trim();
-      for (const [rx, n] of AS_ORDER) if (rx.test(t)) return n;
-      return 50;
-    };
-    const sorted = groups.slice().sort((a, b) => rank(a) - rank(b));
     const host = groups[0].parentNode;
-    sorted.forEach((g, i) => {
-      host.appendChild(g);
-      const h = g.querySelector('h3');
-      if (h && !h.querySelector('.mb-gnum')) {
-        h.insertAdjacentHTML('afterbegin', '<span class="mb-gnum">' + String(i + 1).padStart(2, '0') + '</span>');
-      }
-    });
-    // شريط وصول سريع للأقسام الأساسية
-    if (!app.querySelector('#mbQuickAS')) {
-      const quick = document.createElement('div');
-      quick.id = 'mbQuickAS';
-      quick.className = 'mb-quick-as';
-      quick.setAttribute('data-mb-rv', '');
-      quick.innerHTML = SECTIONS.slice(0, 10).map(s =>
-        '<a class="mb-tile" href="' + s[3] + '"><span class="ic">' + svg(s[0], 20) + '</span><b>' + s[1] +
-        '</b><span>' + s[2] + '</span></a>').join('');
-      const firstGrp = app.querySelector('.as-grp');
-      if (firstGrp) firstGrp.parentNode.insertBefore(quick, firstGrp);
-    }
+
+    // كروت الأقسام الاثني عشر في أربع مجموعات
+    const wrap = document.createElement('div');
+    wrap.className = 'mb-as-wrap';
+    wrap.setAttribute('data-mb-rv', '');
+    wrap.innerHTML = groupsHTML();
+    host.insertBefore(wrap, groups[0]);
+
+    // كل الأقسام القديمة تفضل موجودة — في قائمة قابلة للفتح، مفيش لينك بيتشال
+    const det = document.createElement('details');
+    det.className = 'mb-extra';
+    det.innerHTML = '<summary>أقسام وصفحات أخرى في الموقع <span>' + groups.reduce((a, g) => a + g.querySelectorAll('.as-row').length, 0) + ' صفحة</span></summary>';
+    const box = document.createElement('div');
+    box.className = 'mb-extra-body';
+    groups.forEach(g => box.appendChild(g));
+    det.appendChild(box);
+    host.appendChild(det);
+  }
+
+  /* click feedback لكل قسم — بيبدأ فورًا ومش بيأخر الفتح */
+  function pressFeedback() {
+    document.addEventListener('pointerdown', e => {
+      const card = e.target.closest && e.target.closest('[data-sec]');
+      if (!card) return;
+      const k = card.getAttribute('data-sec');
+      card.classList.add('pressed', 'press-' + k);
+      setTimeout(() => card.classList.remove('pressed', 'press-' + k), 420);
+    }, { passive: true });
   }
 
   /* ---------- 7. motion ---------- */
@@ -437,6 +478,7 @@
     armReveal();
     magnetic();
     parallax();
+    pressFeedback();
   }
 
   function whenReady() {
