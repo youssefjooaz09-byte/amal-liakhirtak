@@ -368,18 +368,39 @@ mr.start(500);const t0=performance.now();if(ac){await ac.resume();let when=ac.cu
  prev()};
 
 /* ---------------- Old Egyptian recitation school ---------------- */
-Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG'),Q=await needQ();let who='all',qs='';
- app.innerHTML=crumbs([['القرّاء','reciters.html'],['مدرسة التلاوة المصرية القديمة']])+`<h2 class="sec">مدرسة التلاوة المصرية القديمة</h2><div class="notice">قرّاء مصريون من الجيل القديم. لم نضع إلا ما وجدنا له تسجيلًا حقيقيًا فعلًا. أغلب التسجيلات <b>تلاوات منتقاة («ما تيسر من سورة…»)</b> من أرشيف إسلام ويب، وليست مصحفًا كاملًا ولا نزعم أنها مجوّدة. إسلام ويب يمنع تشغيل ملفاته داخل مواقع أخرى، فتسجيلات إسلام ويب هنا <b>روابط تفتح صفحة التشغيل عنده</b> (فُحصت وتعمل). أما ما وجدناه على مصدر يسمح فالتشغيل <b>داخل الموقع</b>: محمود عبد الحكم (مصحف مرتل كامل من mp3quran.net)، والبهتيمي والشعشاعي (تسجيلات من way2quran.com، سور مختارة ومقاطع لا مصحف كامل).</div>
- <div class="toolbar"><input class="field" id="oq" type="search" placeholder="ابحث باسم القارئ أو السورة..." style="flex:1;min-width:200px"></div><div class="toolbar" id="oc"><button class="btn sm gold" data-w="all">الكل</button>${D.list.map(r=>`<button class="btn sm" data-w="${r.key}">${esc(r.name)}</button>`).join('')}</div><div id="og"></div><div class="notice" style="margin-top:12px"><b>لم نجد له تسجيلًا:</b> ${D.missing.map(m=>esc(m[0])+' ('+esc(m[1])+')').join(' · ')}</div>`;
- const draw=()=>{const L=D.list.filter(r=>(who==='all'||r.key===who)&&(!qs||norm(r.name).includes(norm(qs))||r.items.some(i=>norm(i.t).includes(norm(qs)))));
-  $('#og').innerHTML=L.map(r=>{const its=r.items.filter(i=>!qs||norm(r.name).includes(norm(qs))||norm(i.t).includes(norm(qs)));
-   return `<div class="card" style="margin:10px 0"><h3>${esc(r.name)}</h3><div class="muted">${esc(r.kind)}${r.page?` · <a href="${esc(r.page)}" target="_blank" rel="noopener">صفحة القارئ في إسلام ويب</a>`:''}</div>
-   ${r.full?`<div class="toolbar"><select class="field" id="of"><option value="">اختر سورة…</option>${Q.map(q=>`<option value="${q.n}">${AR(q.n)}. ${q.name}</option>`).join('')}</select></div><audio controls preload="none" id="oa" style="width:100%"></audio><div class="toolbar"><button class="btn sm" type="button" data-odl="1">⬇ تنزيل السورة المختارة</button></div>`:''}
-   ${r.clips?`<div class="muted">${esc(r.clipNote||'')}</div><div class="toolbar"><select class="field" data-clips="${r.key}" aria-label="اختر تسجيلًا"><option value="">اختر تسجيلًا…</option>${r.clips.map((c,i)=>`<option value="${i}">${esc(c.t)}</option>`).join('')}</select></div><audio controls preload="none" style="width:100%" data-audio="${r.key}"></audio>`:''}
-   ${r.links.map(l=>`<div><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></div>`).join('')}
-   ${its.length?`<details ${qs||who!=='all'?'open':''}><summary>التسجيلات</summary><div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${its.map(i=>`<a class="card" href="${esc(i.p)}" target="_blank" rel="noopener" style="padding:8px">▶ ${esc(i.t)}</a>`).join('')}</div></details>`:''}</div>`}).join('')||'<div class="notice">لا نتائج.</div>';
-  document.querySelectorAll('select[data-clips]').forEach(sel=>{sel.onchange=()=>{const rr=D.list.find(x=>x.key===sel.dataset.clips);const a=document.querySelector('audio[data-audio="'+sel.dataset.clips+'"]');if(!rr||!a||sel.value==='')return;const c=rr.clips[+sel.value];a.src=c.u;a.play().catch(()=>{})}});
-  const odl=document.querySelector('[data-odl]');if(odl)odl.onclick=()=>{const v=$('#of').value;if(!v){toast('اختر سورة أولًا');return}const R=D.list.find(r=>r.full);dlAudio(R.full+String(v).padStart(3,'0')+'.mp3',R.name+' - سورة '+Q[v-1].name)};
-  const sf=$('#of');if(sf)sf.onchange=()=>{const a=$('#oa');if(!sf.value){a.removeAttribute('src');return}a.src=D.list.find(r=>r.full).full+String(sf.value).padStart(3,'0')+'.mp3';a.play().catch(()=>{})}};
- draw();$('#oq').oninput=e=>{qs=e.target.value.trim();draw()};$('#oc').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;who=b.dataset.w;$$('#oc .btn').forEach(x=>x.classList.toggle('gold',x===b));draw()}};
+Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG'),Q=await needQ(),IX=await loadScript('data/egypt-index.js','EGYPT_INDEX');
+ const old={};D.list.forEach(r=>old[norm(r.name)]=r);
+ let who='all',qs='',open={},q2={},page={};
+ const cache={};
+ const getTracks=async key=>{if(cache[key])return cache[key];const g='EGYPT_'+key.replace(/-/g,'_').toUpperCase();const arr=await loadScript('data/egypt/'+key+'.js',g);cache[key]=arr;return arr};
+ const gid=key=>'EGYPT_'+key.replace(/-/g,'_').toUpperCase();
+ const lbl=t=>{if(t.s)return '<b>سورة '+esc(Q[t.s-1]?Q[t.s-1].name:'')+'</b>';return '<b>تلاوة</b>'};
+ const clean=t=>{let x=(t||'').replace(/\s*[-–—]\s*\d{1,4}\s*$/,'').replace(/^[\d\s\-–—]+/,'').trim();const nm=Q[(arguments[1]||0)-1];if(nm&&norm(x).startsWith(norm(nm.name)))x=x.slice(nm.name.length).replace(/^[\s\-–—:،]+/,'');return x.length>2?x:''};
+ app.innerHTML=crumbs([['القرّاء','reciters.html'],['مدرسة التلاوة المصرية']])+`<h2 class="sec">مدرسة التلاوة المصرية</h2>
+ <div class="notice">تسجيلات قرّاء المدرسة المصرية القديمة كما هي في تطبيق رشاد، تُشغَّل من مصدرها مباشرة ولا نُعيد استضافتها. اسم السورة مكتوب حيث ذكره المصدر؛ والتلاوة التي لا يذكر عنوانها سورة تظهر بوصفها الأصلي بدون تخمين. وما كان على إسلام ويب يبقى رابطًا يفتح صفحته عنده لأنها تمنع التشغيل داخل مواقع أخرى.</div>
+ <div class="toolbar"><input class="field" id="oq" type="search" placeholder="ابحث باسم القارئ أو السورة..." style="flex:1;min-width:200px"></div>
+ <div class="toolbar" id="oc"><button class="btn sm gold" data-w="all">الكل</button>${IX.map(r=>`<button class="btn sm" data-w="${r.key}">${esc(r.name)}</button>`).join('')}</div>
+ <audio id="egau" controls preload="none" hidden style="width:100%;margin:8px 0"></audio>
+ <div id="og"></div>
+ <div class="notice" style="margin-top:12px"><b>لم نجد له تسجيلًا:</b> ${D.missing.map(m=>esc(m[0])+' ('+esc(m[1])+')').join(' · ')}</div>`;
+ const draw=()=>{const L=IX.filter(r=>(who==='all'||r.key===who)&&(!qs||norm(r.name).includes(norm(qs))));
+  $('#og').innerHTML=L.map(r=>{const o=old[norm(r.name)];const isOpen=!!open[r.key];const tr=cache[r.key]||[];const f=q2[r.key]||'';const fn=norm(f);
+   const list=isOpen?tr.filter(t=>!fn||(t.s&&norm(Q[t.s-1]?Q[t.s-1].name:'').includes(fn))||norm(t.t).includes(fn)):[];const shown=page[r.key]||40;
+   return `<div class="card" style="margin:10px 0"><h3>${esc(r.name)}</h3><div class="muted">تسجيلات منتقاة${r.p?' · <span class="tag">غير مكتملة</span>':''}${r.note||(o&&o.kind)?' · '+esc(r.note||(o&&o.kind)):''}${o&&o.page?` · <a href="${esc(o.page)}" target="_blank" rel="noopener">صفحة القارئ في إسلام ويب</a>`:''}</div>
+   ${o&&o.full?`<div class="toolbar"><select class="field" data-of="${r.key}"><option value="">اختر سورة…</option>${Q.map(q=>`<option value="${q.n}">${AR(q.n)}. ${q.name}</option>`).join('')}</select><button class="btn sm" type="button" data-odl="${r.key}">⬇ تنزيل السورة المختارة</button></div>`:''}
+   ${o&&o.clips?`<div class="muted">${esc(o.clipNote||'')}</div><div class="toolbar"><select class="field" data-clips="${o.key}" aria-label="اختر تسجيلًا"><option value="">اختر تسجيلًا…</option>${o.clips.map((c,i)=>`<option value="${i}">${esc(c.t)}</option>`).join('')}</select></div>`:''}
+   ${o&&o.links?o.links.map(l=>`<div><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></div>`).join(''):''}
+   <div class="toolbar"><button class="btn sm gold" type="button" data-open="${r.key}">${isOpen?'إخفاء التلاوات':'اعرض التلاوات'}</button>${isOpen?`<input class="field" data-q2="${r.key}" type="search" placeholder="ابحث بسورة أو وصف..." value="${esc(f)}" style="flex:1;min-width:160px">`:''}</div>
+   ${isOpen?`<div class="tiles" style="grid-template-columns:1fr">${list.slice(0,shown).map((t,i)=>`<button class="card" type="button" data-play="${r.key}:${tr.indexOf(t)}" style="padding:8px;text-align:right;display:flex;gap:8px;align-items:center;width:100%"><span aria-hidden="true">▶</span><span style="flex:1">${lbl(t)}<span class="muted" style="display:block;font-size:.8rem">${esc(clean(t.t,t.s))}</span></span></button>`).join('')||'<div class="muted">لا نتائج.</div>'}${list.length>shown?`<button class="btn sm" type="button" data-more="${r.key}">المزيد</button>`:''}</div>`:''}
+   </div>`}).join('')||'<div class="notice">لا نتائج.</div>';
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{const k=b.dataset.open;if(open[k]){delete open[k];draw();return}b.disabled=true;b.textContent='جارٍ التحميل…';try{await getTracks(k)}catch(e){toast('تعذر تحميل تلاوات هذا القارئ')}open[k]=1;draw()});
+  document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const k=b.dataset.more;page[k]=(page[k]||40)+60;draw()});
+  document.querySelectorAll('[data-q2]').forEach(inp=>{inp.oninput=()=>{q2[inp.dataset.q2]=inp.value.trim();page[inp.dataset.q2]=40;const pos=inp.selectionStart;draw();const nx=document.querySelector('[data-q2="'+inp.dataset.q2+'"]');if(nx){nx.focus();try{nx.setSelectionRange(pos,pos)}catch(e){}}}});
+  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.play.split(':');const t=(cache[k]||[])[+i];if(!t)return;const a=$('#egau');a.hidden=false;a.src=t.u;a.play().catch(()=>toast('تعذر تشغيل التلاوة'));document.querySelectorAll('[data-play]').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--gold)';const s=t.s?('سورة '+Q[t.s-1].name):clean(t.t);a.dataset.t=s;toast('جارٍ التشغيل: '+s)});
+  document.querySelectorAll('select[data-clips]').forEach(sel=>{sel.onchange=()=>{const rr=D.list.find(x=>x.key===sel.dataset.clips);if(!rr||sel.value==='')return;const c=rr.clips[+sel.value];const a=$('#egau');a.src=c.u;a.play().catch(()=>{})}});
+  document.querySelectorAll('[data-of]').forEach(sf=>{sf.onchange=()=>{const rr=D.list.find(r=>r.full);if(!rr||!sf.value)return;const a=$('#egau');a.src=rr.full+String(sf.value).padStart(3,'0')+'.mp3';a.play().catch(()=>{})}});
+  document.querySelectorAll('[data-odl]').forEach(bt=>{bt.onclick=()=>{const sel=document.querySelector('[data-of="'+bt.dataset.odl+'"]');const v=sel?sel.value:'';const rr=D.list.find(r=>r.full);if(!v||!rr){toast('اختر سورة أولًا');return}dlAudio(rr.full+String(v).padStart(3,'0')+'.mp3',rr.name+' - سورة '+Q[v-1].name)}});
+ };
+ draw();$('#oq').oninput=e=>{qs=e.target.value.trim();draw()};$('#oc').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;who=b.dataset.w;$$('#oc .btn').forEach(x=>x.classList.toggle('gold',x===b));draw()};
+};
 };
