@@ -10,7 +10,7 @@
   const MB = {
     name: 'مَآب',
     en: "MA'AB",
-    tagline: 'A Journey Beyond the Ordinary'
+    tagline: 'بصيرةٌ تنير دربك'
   };
   window.MAAB = MB;
 
@@ -201,27 +201,21 @@
     const f = $('#foot');
     if (!f || f.dataset.mb) return;
     f.dataset.mb = '1';
-    const keep = $('#visitsRow');
-    const credits = 'النص القرآني: مصحف المدينة (رواية حفص) عبر api.alquran.cloud · التفسير: التفسير الميسر (مجمع الملك فهد) · ' +
-      'الترجمة الإنجليزية: Saheeh International · التلاوات: mp3quran.net · المواقيت والأسماء الحسنى: api.aladhan.com · ' +
-      'الأحاديث: الأربعين النووية · الأذكار: حصن المسلم';
     f.innerHTML =
       '<div class="mb-foot">' +
         '<div class="mb-brand"><div class="n">' + MB.name + '</div>' +
           '<div class="t">' + MB.tagline + '</div>' +
-          '<div style="max-width:34ch">منصة إسلامية للقرآن الكريم والسنة والأذكار والمكتبة، بمصادر موثقة وواجهة عربية أنيقة.</div>' +
-          '<div style="margin-top:14px;font-family:var(--ff-read);color:var(--gold2);font-size:1rem">هذا العمل صنع لوجه الله، ولا تنسونا من صالح دعائكم</div>' +
+          '<div style="margin-top:12px;font-family:var(--ff-read);color:var(--gold2);font-size:1rem">هذا العمل صنع لوجه الله، ولا تنسونا من صالح دعائكم</div>' +
         '</div>' +
-        '<div><h5>الأقسام</h5>' + SECTIONS.slice(0, 6).map(s => '<a href="' + s[3] + '">' + s[1] + '</a>').join('') + '</div>' +
-        '<div><h5>المزيد</h5>' + SECTIONS.slice(6).map(s => '<a href="' + s[3] + '">' + s[1] + '</a>').join('') +
-          PAGES.map(s => '<a href="' + s[3] + '">' + s[1] + '</a>').join('') + '</div>' +
-        '<div><h5>الموقع</h5><a href="about.html">عن مآب</a><a href="privacy.html">سياسة الخصوصية</a>' +
-          '<a href="contact.html">تواصل معنا</a><a href="sources.html">المصادر</a>' +
-          '<div style="margin-top:12px;font-size:.78rem">إعداد: يوسف راضي</div></div>' +
+        '<div><h5>الأقسام</h5>' +
+          '<a href="quran.html">القرآن الكريم</a><a href="salah.html">مواقيت الصلاة</a>' +
+          '<a href="azkar.html">الأذكار</a><a href="library.html">المكتبة</a>' +
+          '<a href="allsections.html">جميع الأقسام</a></div>' +
+        '<div><h5>روابط</h5><a href="index.html">الرئيسية</a>' +
+          '<a href="https://youssefjooaz09-byte.github.io/basair/basair-latest.apk">تحميل التطبيق</a>' +
+          '<a href="sources.html">مصادر المحتوى</a></div>' +
       '</div>' +
-      '<div class="mb-credits"><div>' + credits + '</div><div id="mbVisitSlot"></div></div>';
-    const slot = $('#mbVisitSlot');
-    if (keep && slot) slot.appendChild(keep);
+      '<div class="mb-credits"><div>© ' + MB.name + ' — إعداد: يوسف راضي</div></div>';
   }
 
   /* ---------- 6. homepage composition ---------- */
@@ -244,12 +238,6 @@
           '<a class="mb-btn primary" href="quran.html" data-mb-magnet>ابدأ القراءة ' + svg('quran', 16) + '</a>' +
           '<a class="mb-btn ghost" href="allsections.html" data-mb-magnet>استكشف الأقسام ' + svg('search', 16) + '</a>' +
         '</div>' +
-        '<div class="mb-stats">' +
-          '<div><b>١١٤</b><span>سورة</span></div>' +
-          '<div><b>١٢</b><span>قسمًا</span></div>' +
-          '<div><b>٥</b><span>مواقيت</span></div>' +
-          '<div><b>٢٤</b><span>ساعة</span></div>' +
-        '</div>' +
       '</div>' +
       '<aside class="mb-hero-card"><div class="mb-arch-frame">' + archSVG() + '</div>' +
         '<div class="mb-hero-slot" id="mbAyahSlot"></div></aside>' +
@@ -263,11 +251,9 @@
       '<span class="go">' + svg('home', 14) + '</span></a>';
   }
   function groupsHTML() {
-    return GROUPS.map(g =>
-      '<div class="mb-sgroup">' +
-        '<div class="mb-sgroup-h"><span class="mb-gnum">' + g[1] + '</span><h3>' + g[0] + '</h3><span class="mb-rule"></span></div>' +
-        '<div class="mb-grid g4">' + g[2].map(cardHTML).join('') + '</div>' +
-      '</div>').join('');
+    return '<div class="mb-grid mb-onegrid">' + GROUPS.map(g =>
+      '<div class="mb-glabel">' + g[1] + ' · ' + g[0] + '</div>' + g[2].map(cardHTML).join('')
+    ).join('') + '</div>';
   }
   function quickHTML() {
     return '<section class="mb-sec" id="mbQuick"><div class="mb-sec-head"><div class="l">' +
@@ -286,6 +272,23 @@
     const hero = app.querySelector('.mb-hero');
     if (hero && app.firstElementChild !== hero) app.insertBefore(hero, app.firstElementChild);
     if (!app.querySelector('#mbQuick') && hero) hero.insertAdjacentHTML('afterend', quickHTML());
+
+    // Muse: one sections grid only, and the app banner sits after the sections
+    $$('.tidy .tsec', app).forEach(n => {
+      const h = (n.querySelector('h2,h3,h4') || { textContent: '' }).textContent;
+      if (/الأقسام/.test(h)) n.remove();
+    });
+    const legacyHero = app.querySelector('.rhero');
+    if (legacyHero) legacyHero.remove();
+    const dlBanner = app.querySelector('.dlbox');
+    if (dlBanner) app.appendChild(dlBanner);
+    const quick = app.querySelector('#mbQuick');
+    const today = app.querySelector('.tidy');
+    const prayer = [...app.querySelectorAll('.mb-sec')].find(n => /مواقيت الصلاة/.test(n.textContent) && n.id !== 'mbQuick');
+    const allSec = [...app.querySelectorAll('.mb-sec')].find(n => /كل الأقسام/.test((n.querySelector('h2') || { textContent: '' }).textContent) && n.id !== 'mbQuick');
+    if (allSec) allSec.remove();
+    if (today && prayer) today.after(prayer);
+    if (prayer && quick) prayer.after(quick);
 
     // آية اليوم تنتقل إلى بطاقة الهيرو (نفس المحتوى الحقيقي)
     const slot = app.querySelector('#mbAyahSlot');
@@ -526,5 +529,24 @@
   } else { boot(); whenReady(); }
   // core builds the shell on DOMContentLoaded; run once more after it settles
   setTimeout(() => { boot(); whenReady(); }, 60);
+  // Muse final home order, applied after every block exists
+  function homeOrder() {
+    const app = $('#app'); if (!app || !home()) return;
+    const h2t = n => ((n.querySelector('h2') || { textContent: '' }).textContent || '');
+    const quick = app.querySelector('#mbQuick');
+    const today = app.querySelector('.tidy');
+    const secs = [...app.querySelectorAll('.mb-sec')];
+    const prayer = secs.find(n => /مواقيت الصلاة/.test(h2t(n)) && n.id !== 'mbQuick');
+    const allSec = secs.find(n => /كل الأقسام/.test(h2t(n)) && n.id !== 'mbQuick');
+    if (allSec) allSec.remove();
+    if (today && prayer) today.after(prayer);
+    if (prayer && quick) prayer.after(quick);
+    const dl = app.querySelector('.dlbox'); if (dl) app.appendChild(dl);
+    const legacy = app.querySelector('.rhero'); if (legacy) legacy.remove();
+    const hadith = [...app.querySelectorAll('.mb-sec .x22,.mb-sec .card')].find(n => /حديث اليوم/.test(n.textContent || ''));
+    if (hadith && today && !today.contains(hadith)) today.appendChild(hadith);
+  }
+  setTimeout(homeOrder, 900);
+  setTimeout(homeOrder, 1800);
   setTimeout(() => { if (home()) enhanceHome(); else decorateInner(); armReveal(); }, 600);
 })();

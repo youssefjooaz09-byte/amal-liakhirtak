@@ -747,3 +747,78 @@ main h3,.card h3,.mb-tile h3{font-size:1.125rem!important;line-height:1.35!impor
 main h4{font-size:1rem!important}
 footer#foot h5,footer#foot .mb-brand .t,footer#foot small,footer#foot a{font-size:.8125rem!important;letter-spacing:0!important;text-transform:none!important}
 p,li,.notice,.muted{text-align:start!important;text-justify:auto!important;hyphens:none}
+
+body.light #bnav a.on,body.light #bnav a.on svg{color:var(--gold2)!important}
+body.light #bnav a{color:var(--muted)!important}
+
+/* ================= RESPONSIVE PASS (every device, 320->2560) ================= */
+header.top .bar{flex-wrap:wrap;gap:.5rem}
+header.top .tools{flex:0 0 auto;min-width:0}
+.searchbox{flex:1 1 10rem;min-width:0}
+.searchbox input#q{min-width:0;width:100%}
+@media(max-width:1180px){header.top .tools{order:3}nav.menu{order:4;flex:1 1 100%;overflow-x:auto}}
+@media(max-width:900px){
+  header.top .bar{gap:.4rem}
+  .searchbox{order:4;flex:1 1 100%}
+  header.top .tools .btn{width:40px;height:40px;padding:0;display:grid;place-items:center}
+}
+.as-list{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}
+@media(max-width:520px){.as-list{grid-template-columns:1fr!important}}
+.as-grp{min-width:0;overflow-wrap:anywhere}
+.as-row{min-width:0}
+@media(max-width:820px){
+  a.btn,button.btn,.btn,.chip,.as-row,#bnav a,.toolbar button,.toolbar a{
+    min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+  a.logo{min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+  header.top .tools .btn{min-height:44px;min-width:44px}
+  .as-row{justify-content:flex-start}
+  #bnav a{min-height:52px}
+}
+.tbl-wrap,table{max-width:100%;overflow-x:auto;display:block}
+pre,code{overflow-x:auto;max-width:100%}
+img,video,canvas,svg{max-width:100%;height:auto}
+.ay,.qtext,.mushaf{overflow-wrap:anywhere;word-break:break-word}
+@media(min-width:1280px){.mb-grid,.grid,.tiles,.sgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(min-width:821px) and (max-width:1279px){.mb-grid,.grid,.tiles,.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:521px) and (max-width:820px){.mb-grid,.grid,.tiles,.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){.mb-grid,.grid,.tiles,.sgrid{grid-template-columns:1fr!important}}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom) + 1rem)!important}
+main{padding-bottom:.5rem}
+
+@media(max-width:820px){
+  footer a,main a:not(p a):not(li a):not(.btn):not(.card):not(.mb-tile),.as-row{
+    min-height:44px;display:inline-flex;align-items:center}
+  footer#foot a{display:flex}
+}
+
+@media(max-width:820px){
+  footer a,main a:not(p a):not(li a):not(.btn):not(.card):not(.mb-tile),.as-row{min-width:44px}
+  .as-star,.as-row .btn,.as-row button{min-width:44px;min-height:44px}
+  .as-row{padding-inline:.5rem}
+}
+
+/* final nudge: keep controls >=44px after borders/rounding */
+@media(max-width:820px){
+  a.btn,button.btn,.btn,.chip,.as-row,.as-star,#bnav a,footer a,
+  main a:not(p a):not(li a):not(.card):not(.mb-tile),a.logo,header.top .tools .btn{min-height:46px;min-width:46px}
+}
+
+@media(max-width:820px){
+  main a:not(p a):not(li a):not(.mb-tile):not(.card),
+  .mb-crumb a,.muted a,footer a,#bnav a,.chip,.as-row{
+    min-height:44px!important;min-width:44px!important;display:inline-flex!important;align-items:center!important}
+  .muted a{padding-inline:.25rem}
+}
+
+@media(max-width:820px){.muted a,.mb-crumb a{padding-block:.55rem;padding-inline:.4rem}}
+
+.mb-onegrid{display:grid!important;gap:1rem!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
+.mb-glabel{grid-column:1/-1;font-size:.8125rem;font-weight:600;color:var(--gold2);letter-spacing:0;
+  padding:.25rem 0;border-bottom:1px solid var(--hair);margin-top:.5rem}
+.mb-onegrid .mb-tile{padding:1rem!important;min-height:auto!important}
+@media(min-width:1280px){.mb-onegrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(min-width:821px) and (max-width:1279px){.mb-onegrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:521px) and (max-width:820px){.mb-onegrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){.mb-onegrid{grid-template-columns:1fr!important}}
+.mb-foot{grid-template-columns:1.4fr 1fr 1fr!important;gap:1.5rem!important}
+@media(max-width:820px){.mb-foot{grid-template-columns:1fr 1fr!important}.mb-brand{grid-column:1/-1}}
