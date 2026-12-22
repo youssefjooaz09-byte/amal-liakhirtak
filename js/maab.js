@@ -125,7 +125,7 @@
     const logo = $('.logo', bar);
     if (logo) {
       logo.innerHTML = '<span class="mb-name">' + MB.name + '</span>' +
-        '<span class="mb-tag">' + MB.en + ' · ' + MB.tagline + '</span>';
+        '';
       logo.setAttribute('aria-label', MB.name + ' — ' + MB.tagline);
     }
     const menu = $('#menu', bar);
@@ -208,7 +208,7 @@
     f.innerHTML =
       '<div class="mb-foot">' +
         '<div class="mb-brand"><div class="n">' + MB.name + '</div>' +
-          '<div class="t">' + MB.en + ' · ' + MB.tagline + '</div>' +
+          '<div class="t">' + MB.tagline + '</div>' +
           '<div style="max-width:34ch">منصة إسلامية للقرآن الكريم والسنة والأذكار والمكتبة، بمصادر موثقة وواجهة عربية أنيقة.</div>' +
           '<div style="margin-top:14px;font-family:var(--ff-read);color:var(--gold2);font-size:1rem">هذا العمل صنع لوجه الله، ولا تنسونا من صالح دعائكم</div>' +
         '</div>' +
@@ -236,7 +236,7 @@
   function heroHTML() {
     return '<section class="mb-hero" data-mb-rv><div class="mb-hero-grid">' +
       '<div class="mb-hero-inner">' +
-        '<div class="mb-eyebrow">' + MB.en + ' · ' + MB.tagline + '</div>' +
+        ''+
         '<h1>' + MB.name + '</h1>' +
         '<div class="mb-en">نورٌ يهدي القلوب</div>' +
         '<p class="lead">القرآن الكريم والتفسير والأحاديث والأذكار والتلاوات في مكان واحد، بمصادر موثقة وواجهة عربية هادئة.</p>' +
@@ -365,7 +365,7 @@
     head.setAttribute('data-mb-rv', '');
     head.innerHTML =
       '<nav class="mb-crumb"><a href="index.html">' + MB.name + '</a><span>/</span><b>' + t[0] + '</b></nav>' +
-      '<div class="mb-eyebrow">' + MB.en + '</div>' +
+      ''+
       '<h1>' + t[0] + '</h1>' + (t[1] ? '<p>' + t[1] + '</p>' : '');
     app.insertBefore(head, app.firstElementChild);
     // إزالة عناصر العنوان القديمة المكرّرة (breadcrumb + أول عنوان)
