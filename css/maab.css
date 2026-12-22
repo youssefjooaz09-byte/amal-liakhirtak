@@ -731,3 +731,19 @@ body.light .mb-sec h2 small{color:var(--gold2)!important}
 main{max-width:100%;overflow-x:clip}
 .toolbar,.toolbar.in{flex-wrap:wrap!important;overflow:visible!important;max-width:100%!important;min-width:0}
 .toolbar .btn,.toolbar .field{flex:0 1 auto;max-width:100%}
+
+/* Muse pass 2: dark-mode headings, button contrast, type scale, no justify */
+body:not(.light) h1,body:not(.light) h2,body:not(.light) h3,body:not(.light) h4,
+body:not(.light) h2.sec,body:not(.light) .mb-sec h2,body:not(.light) .card h3{color:var(--text)!important}
+body.light h1,body.light h2,body.light h3,body.light h4,
+body.light h2.sec,body.light .mb-sec h2,body.light .card h3{color:var(--ink)!important}
+body.light .btn.gold,body.light .btn.primary,body.light .mb-btn.gold,body.light .chip.on{
+  background:var(--navy)!important;color:#F7F2E7!important;border-color:var(--navy)!important}
+body:not(.light) .btn.gold,body:not(.light) .btn.primary,body:not(.light) .mb-btn.gold{
+  background:var(--gold)!important;color:#0E1A2B!important;border-color:var(--gold)!important}
+main h1,.mb-hero h1{font-size:clamp(2rem,5vw,3rem)!important;line-height:1.25!important}
+main h2,h2.sec,.mb-sec h2{font-size:1.5rem!important;line-height:1.3!important}
+main h3,.card h3,.mb-tile h3{font-size:1.125rem!important;line-height:1.35!important}
+main h4{font-size:1rem!important}
+footer#foot h5,footer#foot .mb-brand .t,footer#foot small,footer#foot a{font-size:.8125rem!important;letter-spacing:0!important;text-transform:none!important}
+p,li,.notice,.muted{text-align:start!important;text-justify:auto!important;hyphens:none}
