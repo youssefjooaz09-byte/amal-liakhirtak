@@ -52,7 +52,8 @@ Pages.home=async function(...a){const r=await _h2.apply(this,a);try{
  const panel=document.createElement('div');panel.className='spanel';panel.hidden=true;
  [...secs.children].forEach((d,i)=>{const sm=d.querySelector('summary');if(!sm)return;
   const b=document.createElement('button');b.type='button';b.className='scard';
-  b.innerHTML='<span class="si">'+sm.querySelector('.cs-h').innerHTML+'</span><b>'+sm.querySelector('.cs-t b').textContent+'</b><small>'+sm.querySelector('.cs-t small').textContent+'</small><em>'+sm.querySelector('.cs-n').textContent+'</em>';
+  const q1=(e,sel,prop)=>{const x=e.querySelector(sel);return x?(prop?x.textContent:x.innerHTML):''};
+  b.innerHTML='<span class="si">'+q1(sm,'.cs-h')+'</span><b>'+q1(sm,'.cs-t b',1)+'</b><small>'+q1(sm,'.cs-t small',1)+'</small><em>'+q1(sm,'.cs-n',1)+'</em>';
   b.onclick=()=>{const on=b.classList.contains('on');grid.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));if(on){panel.hidden=true;return}
    b.classList.add('on');panel.innerHTML='<div class="spt">'+b.querySelector('b').textContent+'</div><div class="sbody">'+d.querySelector('.cs-b').innerHTML+'</div>';panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'nearest'})};
   grid.appendChild(b)});
