@@ -668,3 +668,8 @@ nav.menu > a.cta svg{opacity:.95}
 .mb-sgroup .mb-grid.g4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:560px){.mb-sgroup .mb-grid.g4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:400px){.mb-sgroup .mb-grid.g4{grid-template-columns:1fr}}
+
+/* legacy heroes on the homepage stay in the DOM (scripts reference them) but are hidden */
+body[data-page="home"] #app > .rhero,
+body[data-page="home"] #app > .herob,
+body[data-page="home"] #app > .sky-hero{display:none!important}

@@ -280,8 +280,7 @@
   function enhanceHome() {
     const app = $('#app');
     if (!app) return;
-    // drop the legacy hero variants, keep everything else
-    $$('.rhero,.sky-hero,.herob', app).forEach(el => el.remove());
+    // الهيرو القديم يتخفي بالـCSS بدل الحذف (حذفه بيكسر بناء الرئيسية في p25)
     if (!app.querySelector('.mb-hero')) app.insertAdjacentHTML('afterbegin', heroHTML());
     const hero = app.querySelector('.mb-hero');
     if (hero && app.firstElementChild !== hero) app.insertBefore(hero, app.firstElementChild);
