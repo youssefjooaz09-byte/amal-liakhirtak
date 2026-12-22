@@ -301,7 +301,15 @@
     if (!app || home()) return;
     if (app.querySelector('.mb-page-head')) return;
     const p = document.body.dataset.page || '';
-    const t = PTITLES[p] || [document.title.split('|')[0].trim() || MB.name, ''];
+    const known = PTITLES[p];
+    let t;
+    if (known) t = known;
+    else {
+      const h = app.querySelector('h2.sec') || app.querySelector('h1');
+      const txt = h ? h.textContent.trim() : '';
+      if (!txt) return;            // صفحة بدون عنوان معروف: نسيها كما هي
+      t = [txt, ''];
+    }
     const head = document.createElement('header');
     head.className = 'mb-page-head';
     head.setAttribute('data-mb-rv', '');
