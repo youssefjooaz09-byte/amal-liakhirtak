@@ -673,3 +673,12 @@ nav.menu > a.cta svg{opacity:.95}
 body[data-page="home"] #app > .rhero,
 body[data-page="home"] #app > .herob,
 body[data-page="home"] #app > .sky-hero{display:none!important}
+
+/* mobile lists: single column, no clipped cards */
+@media(max-width:720px){
+  .sgrid{grid-template-columns:1fr!important;gap:10px!important}
+  .sgrid .card{min-width:0;overflow:hidden}
+  .card{min-width:0}
+  .card .num{flex:0 0 auto}
+  .card h3,.card .muted{overflow-wrap:anywhere}
+}
