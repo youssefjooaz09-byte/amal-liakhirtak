@@ -101,7 +101,7 @@
     const menu = $('#menu', bar);
     if (menu) {
       menu.innerHTML = NAV.map(n => '<a href="' + n[0] + '" data-p="' + n[2] + '">' + n[1] + '</a>').join('') +
-        '<a href="#" class="cta" id="mbAll">الأقسام</a>';
+        '<a href="allsections.html" class="cta" id="mbAll" aria-haspopup="true">الأقسام</a>';
     }
     // mega menu panel
     const mega = document.createElement('div');
@@ -116,8 +116,11 @@
 
     const all = $('#mbAll', bar);
     const openMega = v => { mega.classList.toggle('open', v); };
-    all.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openMega(!mega.classList.contains('open')); });
-    document.addEventListener('click', e => { if (!mega.contains(e.target) && e.target !== all) openMega(false); });
+    // الزر بينقل لصفحة الأقسام فعليًا؛ القائمة الكبيرة بتفتح بالهوفر أو بالكيبورد
+    all.addEventListener('mouseenter', () => openMega(true));
+    all.addEventListener('focus', () => openMega(true));
+    bar.addEventListener('mouseleave', () => openMega(false));
+    mega.addEventListener('mouseenter', () => openMega(true));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') openMega(false); });
 
     // theme toggle (same storage key as core)
@@ -131,6 +134,14 @@
         document.documentElement.style.colorScheme = lt ? 'light' : 'dark';
         const meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', lt ? '#F7F3EB' : '#1F1C17');
       });
+    }
+    const bnav = document.getElementById('bnav');
+    if (bnav && !bnav.querySelector('a[href="allsections.html"]')) {
+      bnav.insertAdjacentHTML('beforeend',
+        '<a href="allsections.html"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" ' +
+        'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/>' +
+        '<rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/>' +
+        '<rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>الأقسام</span></a>');
     }
     const toggle = $('#menuToggle', bar);
     if (toggle) toggle.addEventListener('click', () => $('#menu').classList.toggle('open'));
@@ -310,6 +321,7 @@
       if (!txt) return;            // صفحة بدون عنوان معروف: نسيها كما هي
       t = [txt, ''];
     }
+    if (p === 'allsections') regroupAllSections();
     const head = document.createElement('header');
     head.className = 'mb-page-head';
     head.setAttribute('data-mb-rv', '');
@@ -327,6 +339,53 @@
       if (el.nodeName === 'SCRIPT' || el.nodeName === 'STYLE') return;
       if (!el.hasAttribute('data-mb-rv')) el.setAttribute('data-mb-rv', '');
     });
+  }
+
+  /* ---------- 6c. allsections: ordered, grouped ---------- */
+  const AS_ORDER = [
+    [/القرآن|المصحف|التفسير/, 1],
+    [/السنة|الحديث/, 2],
+    [/العبادات|الأذكار|الأدعية|المواقيت|القبلة/, 3],
+    [/المكتبة|الكتب|مجالس/, 4],
+    [/الأسئلة|المسابقات|المعرفة|الاختبار/, 5],
+    [/الصوتيات|الإنشاد|القصص|المرئي|التلاوات/, 6],
+    [/ديوان/, 7],
+    [/الأنشطة|التحديات/, 8],
+    [/رمضان/, 9],
+    [/الأدوات|الإعدادات|أخرى/, 10]
+  ];
+  function regroupAllSections() {
+    const app = $('#app');
+    if (!app || app.dataset.mbAs) return;
+    const groups = $$('#app .as-grp', app);
+    if (!groups.length) return;
+    app.dataset.mbAs = '1';
+    const rank = g => {
+      const t = (g.querySelector('h3') || g).textContent.trim();
+      for (const [rx, n] of AS_ORDER) if (rx.test(t)) return n;
+      return 50;
+    };
+    const sorted = groups.slice().sort((a, b) => rank(a) - rank(b));
+    const host = groups[0].parentNode;
+    sorted.forEach((g, i) => {
+      host.appendChild(g);
+      const h = g.querySelector('h3');
+      if (h && !h.querySelector('.mb-gnum')) {
+        h.insertAdjacentHTML('afterbegin', '<span class="mb-gnum">' + String(i + 1).padStart(2, '0') + '</span>');
+      }
+    });
+    // شريط وصول سريع للأقسام الأساسية
+    if (!app.querySelector('#mbQuickAS')) {
+      const quick = document.createElement('div');
+      quick.id = 'mbQuickAS';
+      quick.className = 'mb-quick-as';
+      quick.setAttribute('data-mb-rv', '');
+      quick.innerHTML = SECTIONS.slice(0, 10).map(s =>
+        '<a class="mb-tile" href="' + s[3] + '"><span class="ic">' + svg(s[0], 20) + '</span><b>' + s[1] +
+        '</b><span>' + s[2] + '</span></a>').join('');
+      const firstGrp = app.querySelector('.as-grp');
+      if (firstGrp) firstGrp.parentNode.insertBefore(quick, firstGrp);
+    }
   }
 
   /* ---------- 7. motion ---------- */
