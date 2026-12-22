@@ -33,8 +33,8 @@ const qi=document.getElementById('q');if(qi&&!qi.dataset.p5){qi.dataset.p5=1;qi.
 const h12=s=>{const m=/(\d{1,2}):(\d{2})/.exec(s||'');if(!m)return s;let h=+m[1];const sf=h>=12?'م':'ص';h=h%12||12;return h+':'+m[2]+' '+sf};window.h12=h12;
 const PM=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
 const METHODS=[[5,'الهيئة المصرية العامة للمساحة'],[4,'جامعة أم القرى، مكة'],[2,'الجمعية الإسلامية لأمريكا الشمالية (ISNA)'],[3,'رابطة العالم الإسلامي'],[1,'جامعة العلوم الإسلامية، كراتشي']];
-const CITIES=[['القاهرة',30.0444,31.2357],['الإسكندرية',31.2001,29.9187],['مكة المكرمة',21.3891,39.8579],['المدينة المنورة',24.5247,39.5692],['الرياض',24.7136,46.6753],['إسطنبول',41.0082,28.9784],['لندن',51.5072,-0.1276]];
-Pages.salah=async()=>{let loc=LS.get('loc',{n:'القاهرة',lat:30.0444,lon:31.2357}),meth=LS.get('pmeth',5);
+const CITIES=[['بني سويف',29.0661,31.0994],['القاهرة',30.0444,31.2357],['الإسكندرية',31.2001,29.9187],['مكة المكرمة',21.3891,39.8579],['المدينة المنورة',24.5247,39.5692],['الرياض',24.7136,46.6753],['إسطنبول',41.0082,28.9784],['لندن',51.5072,-0.1276]];
+Pages.salah=async()=>{let loc=LS.get('loc',{n:'بني سويف',lat:29.0661,lon:31.0994}),meth=LS.get('pmeth',5);
  app.innerHTML=crumbs([['مواقيت الصلاة']])+`<h2 class="sec">مواقيت الصلاة</h2><div class="notice">المواقيت من واجهة AlAdhan البرمجية (api.aladhan.com) حسب الإحداثيات وطريقة الحساب المختارة. هي مرجع عام وقد تختلف دقائق عن تقويم مسجدك المحلي؛ اعتمد على الجهة الرسمية في بلدك.</div>
  <div class="card"><div class="toolbar"><select class="field" id="sc">${CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')}<option value="gps">موقعي الحالي</option></select><select class="field" id="sm">${METHODS.map(m=>`<option value="${m[0]}" ${m[0]===meth?'selected':''}>${m[1]}</option>`).join('')}</select></div><div id="pt" class="muted">جارٍ التحميل…</div></div>`;
  const sel=$('#sc');const ci=CITIES.findIndex(c=>c[0]===loc.n);sel.value=ci>=0?ci:'gps';

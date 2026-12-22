@@ -2,7 +2,7 @@
 window.AmalExtra25=function(API){
 const {Pages,app,esc,AR,LS}=API;
 const m=document.getElementById('menu');
-if(m){const L=[['index.html','الرئيسية','home'],['about.html','من نحن','about'],['allsections.html','خدماتنا','allsections'],['videos.html','ميديا','videos'],['images.html','صور','images'],['activities.html','مشاريع','activities'],['zad.html','شهر رمضان المبارك','zad'],['contact.html','تواصل','contact']];
+if(m){const L=[['index.html','الرئيسية','home'],['about.html','من نحن','about'],['allsections.html','جميع الأقسام','allsections'],['videos.html','الصوتيات','videos'],['images.html','الصور','images'],['activities.html','الأنشطة','activities'],['zad.html','شهر رمضان المبارك','zad'],['contact.html','تواصل معنا','contact']];
  const cur=(location.pathname.split('/').pop()||'index.html');
  m.innerHTML=L.map(l=>`<a href="${l[0]}" class="${l[0]===cur?'on':''}">${l[1]}</a>`).join('')+`<a href="quran.html" class="cta">ابدأ القراءة</a>`}
 if(!Pages||!Pages.home)return;
