@@ -438,8 +438,12 @@
     if (io) io.disconnect();
     io = new IntersectionObserver(es => {
       es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
-    $$('[data-mb-rv]:not(.in)').forEach(e => io.observe(e));
+    }, { rootMargin: '0px 0px -30px 0px', threshold: 0.01 });
+    $$('[data-mb-rv]:not(.in)').forEach(e => {
+      // العناصر الطويلة (قوائم كاملة) مالهاش لازمة تختفي: نسبة ظهورها صعب تتحقق
+      if (e.getBoundingClientRect().height > window.innerHeight * 0.9) { e.classList.add('in'); return; }
+      io.observe(e);
+    });
   }
   function magnetic() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
