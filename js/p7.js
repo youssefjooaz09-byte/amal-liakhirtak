@@ -377,7 +377,7 @@ Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG
  const lbl=t=>{if(t.s)return '<b>سورة '+esc(Q[t.s-1]?Q[t.s-1].name:'')+'</b>';return '<b>تلاوة</b>'};
  const clean=t=>{let x=(t||'').replace(/\s*[-–—]\s*\d{1,4}\s*$/,'').replace(/^[\d\s\-–—]+/,'').trim();const nm=Q[(arguments[1]||0)-1];if(nm&&norm(x).startsWith(norm(nm.name)))x=x.slice(nm.name.length).replace(/^[\s\-–—:،]+/,'');return x.length>2?x:''};
  app.innerHTML=crumbs([['القرّاء','reciters.html'],['مدرسة التلاوة المصرية']])+`<h2 class="sec">مدرسة التلاوة المصرية</h2>
- <div class="notice">تسجيلات قرّاء المدرسة المصرية القديمة كما هي في تطبيق رشاد، تُشغَّل من مصدرها مباشرة ولا نُعيد استضافتها. اسم السورة مكتوب حيث ذكره المصدر؛ والتلاوة التي لا يذكر عنوانها سورة تظهر بوصفها الأصلي بدون تخمين. وما كان على إسلام ويب يبقى رابطًا يفتح صفحته عنده لأنها تمنع التشغيل داخل مواقع أخرى.</div>
+ <div class="notice">تسجيلات قرّاء المدرسة المصرية القديمة كما هي في تطبيق مآب، تُشغَّل من مصدرها مباشرة ولا نُعيد استضافتها. اسم السورة مكتوب حيث ذكره المصدر؛ والتلاوة التي لا يذكر عنوانها سورة تظهر بوصفها الأصلي بدون تخمين. وما كان على إسلام ويب يبقى رابطًا يفتح صفحته عنده لأنها تمنع التشغيل داخل مواقع أخرى.</div>
  <div class="toolbar"><input class="field" id="oq" type="search" placeholder="ابحث باسم القارئ أو السورة..." style="flex:1;min-width:200px"></div>
  <div class="toolbar" id="oc"><button class="btn sm gold" data-w="all">الكل</button>${IX.map(r=>`<button class="btn sm" data-w="${r.key}">${esc(r.name)}</button>`).join('')}</div>
  <audio id="egau" controls preload="none" hidden style="width:100%;margin:8px 0"></audio>
