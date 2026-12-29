@@ -19,21 +19,26 @@
   --silver-4:#5C6675;
 
   /* metal gradient */
-  --metal:linear-gradient(180deg,#FFFFFF 0%,#DCE3EC 45%,#B9C3D2 100%);
+  --metal:linear-gradient(135deg,#FFFFFF 0%,#EAEDF2 16%,#B4BDCB 40%,#FFFFFF 54%,#CBD3DF 76%,#939DAD 100%);
   --metal-line:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));
 
   /* glass */
-  --glass:rgba(255,255,255,.045);
-  --glass-2:rgba(255,255,255,.07);
-  --hair:rgba(255,255,255,.09);
-  --hair-strong:rgba(255,255,255,.16);
+  --glass:rgba(243,239,230,.05);
+  --glass-2:rgba(243,239,230,.08);
+  --hair:rgba(243,239,230,.11);
+  --hair-strong:rgba(243,239,230,.19);
   --glow:rgba(120,170,255,.18);
   --glow-strong:rgba(120,170,255,.35);
 
-  /* text */
-  --text:#F7F9FC;
-  --text-2:#C3CBD8;
-  --text-3:#8E99AB;
+  /* text — warm ivory */
+  --text:#F3EFE6;
+  --text-2:#D5CFC3;
+  --text-3:#9A948A;
+
+  /* warm accents (limited use: badge dot, ayah edge, active state) */
+  --ember:#C9A46B;
+  --ember-soft:rgba(201,164,107,.16);
+  --ember-line:rgba(201,164,107,.45);
 
   /* type */
   --f-display:"Amiri","Aref Ruqaa",serif;

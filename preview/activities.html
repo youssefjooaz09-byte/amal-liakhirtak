@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>الأنشطة والتحديات — معاينة | مَآب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/section.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="مَآب"><img src="assets/mark-silver.png" alt="مَآب"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="quran.html">القرآن</a>
+      <a href="hadith.html">الحديث</a>
+      <a href="azkar.html">الأذكار</a>
+      <a href="library.html">المكتبة</a>
+      <a href="salah.html">المواقيت</a>
+      <a href="quiz.html">المسابقات</a>
+    </nav>
+    <button class="nav-burger" id="navBurger" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../search.html">بحث</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <span class="eyebrow" data-rv><i></i>القسم الحادي عشر</span>
+    <h1 data-rv>الأنشطة <span class="thin">والتحديات</span></h1>
+    <p data-rv>نقاطك وأيامك المتتالية، وتحدي يومي بيتغيّر، واختبارات على كل قسم.</p>
+    <div class="hair"></div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <h2 style="font-family:var(--f-ui);font-size:var(--t-26);margin:0 0 var(--s-4)">تحدي اليوم</h2>
+  <div class="rows" style="padding-bottom:var(--s-6)">
+    <a class="row-c" href="quiz.html"><span class="t"><b id="dailyT">ابدأ تحدي اليوم</b><span>١٠ أسئلة متنوعة، مع الإجابة الصح والشرح بعد كل سؤال</span></span>
+      <span class="go"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span></a>
+  </div>
+  <h2 style="font-family:var(--f-ui);font-size:var(--t-26);margin:0 0 var(--s-4)">اختبارات حسب القسم</h2>
+  <div class="rows" id="cats" style="padding-bottom:var(--s-6)"></div>
+  <h2 style="font-family:var(--f-ui);font-size:var(--t-26);margin:0 0 var(--s-4)">أنشطة تانية</h2>
+  <div class="rows" id="other"></div>
+
+  <footer class="foot">
+    <span>مَآب · معاينة تصميم الأنشطة والتحديات</span>
+    <span>النقاط والأيام محفوظة على جهازك</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function ls(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  var st = ls('qstats', { pts: 0, played: 0, best: 0 });
+  var hist = ls('dchist', []);
+  var today = new Date().toISOString().slice(0, 10);
+  var done = hist.indexOf(today) > -1;
+  var streak = 0;
+  var d = new Date();
+  while (hist.indexOf(d.toISOString().slice(0, 10)) > -1) { streak++; d.setDate(d.getDate() - 1); }
+
+  document.getElementById('stats').innerHTML =
+    '<div><b>' + ar(st.pts || 0) + '</b><span>النقاط</span></div>' +
+    '<div><b>' + ar(st.played || 0) + '</b><span>اختبارات</span></div>' +
+    '<div><b>' + ar(streak) + '</b><span>أيام متتالية</span></div>';
+  if (done) document.getElementById('dailyT').textContent = 'أنجزت تحدي اليوم ✓ (تقدر تعيده)';
+
+  var CATS = [['القرآن', 'السور والآيات وأسباب النزول'], ['الحديث', 'الرواة والمصطلح'], ['السيرة النبوية', 'الغزوات والأحداث'], ['الصحابة', 'أعلام الصحابة'], ['الفقه', 'أحكام العبادات'], ['العقيدة', 'أصول الإيمان']];
+  document.getElementById('cats').innerHTML = CATS.map(function (c) {
+    return '<a class="row-c" href="quiz.html"><span class="t"><b>' + c[0] + '</b><span>' + c[1] + '</span></span>' +
+      '<span class="go"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span></a>';
+  }).join('');
+  var OTHER = [['بطاقات يومية', '../cards.html'], ['تسميع الحفظ', '../tasmee.html'], ['رحلة الختم', '../khatm.html'], ['كل الأسئلة والنتائج', 'quiz.html']];
+  document.getElementById('other').innerHTML = OTHER.map(function (o) {
+    return '<a class="row-c" href="' + o[1] + '"><span class="t"><b>' + o[0] + '</b></span>' +
+      '<span class="go"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span></a>';
+  }).join('');
+})();
+</script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

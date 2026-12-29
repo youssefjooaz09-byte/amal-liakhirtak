@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>الأناشيد والابتهالات — معاينة | مَآب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/section.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="مَآب"><img src="assets/mark-silver.png" alt="مَآب"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="quran.html">القرآن</a>
+      <a href="hadith.html">الحديث</a>
+      <a href="azkar.html">الأذكار</a>
+      <a href="library.html">المكتبة</a>
+      <a href="salah.html">المواقيت</a>
+      <a href="quiz.html">المسابقات</a>
+    </nav>
+    <button class="nav-burger" id="navBurger" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../search.html">بحث</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <span class="eyebrow" data-rv><i></i>القسم التاسع</span>
+    <h1 data-rv>الأناشيد <span class="thin">والابتهالات</span></h1>
+    <p data-rv>المبتهلون والقرّاء، نبذة عن كل واحد، والتسجيلات بتتفتح من مصدرها.</p>
+    <div class="hair"></div>
+  </div>
+  <div class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ابحث باسم المنشد" autocomplete="off" aria-label="ابحث في المنشدين">
+    </label>
+    <div class="chips" id="cats"></div>
+  </div>
+  <div class="rows" id="rows" aria-live="polite"></div>
+  <div class="state" id="empty" hidden>
+    <b>مفيش اسم بالشكل ده</b>
+    جرّب اسم تاني.
+  </div>
+
+  <footer class="foot">
+    <span>مَآب · معاينة تصميم الأناشيد والابتهالات</span>
+    <span>النبذ: ويكيبيديا العربية</span>
+  </footer>
+</main>
+<script src="../data/ibtihalat.js"></script>
+<script>
+(function () {
+  'use strict';
+  var I = window.IBT || [];
+  var rowsEl = document.getElementById('rows'), catsEl = document.getElementById('cats');
+  var empty = document.getElementById('empty'), input = document.getElementById('q');
+  var role = 'all';
+  var roles = ['all'].concat(I.map(function (x) { return x.r; }).filter(function (v, i, a) { return a.indexOf(v) === i; }));
+  function norm(s) { return (s || '').replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا').toLowerCase(); }
+  function renderCats() {
+    catsEl.innerHTML = roles.map(function (r) {
+      return '<button class="chip" type="button" data-r="' + r + '" aria-pressed="' + (r === role) + '">' + (r === 'all' ? 'الكل' : r) + '</button>';
+    }).join('');
+  }
+  function render() {
+    var q = norm(input.value);
+    var list = I.filter(function (x) {
+      if (role !== 'all' && x.r !== role) return false;
+      if (!q) return true;
+      return norm(x.n).indexOf(q) > -1;
+    });
+    rowsEl.innerHTML = list.map(function (x) {
+      var bio = (x.b || '');
+      var m = bio.match(/\)\s*(.+)$/);
+      var short = (m ? m[1] : bio).split('.')[0];
+      return '<a class="row-c" href="../ibtihalat.html">' +
+        '<span class="t"><b>' + x.n + '</b><span>' + x.r + '</span>' +
+        (short ? '<span class="bio">' + short + '</span>' : '') + '</span>' +
+        '<span class="go"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span></a>';
+    }).join('');
+    empty.hidden = list.length > 0;
+    rowsEl.hidden = list.length === 0;
+  }
+  catsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    role = b.getAttribute('data-r'); renderCats(); render();
+  });
+  input.addEventListener('input', render);
+  renderCats(); render();
+})();
+</script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

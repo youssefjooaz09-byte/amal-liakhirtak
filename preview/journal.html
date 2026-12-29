@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ديوان مآب — معاينة | مَآب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/section.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="مَآب"><img src="assets/mark-silver.png" alt="مَآب"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="quran.html">القرآن</a>
+      <a href="hadith.html">الحديث</a>
+      <a href="azkar.html">الأذكار</a>
+      <a href="library.html">المكتبة</a>
+      <a href="salah.html">المواقيت</a>
+      <a href="quiz.html">المسابقات</a>
+    </nav>
+    <button class="nav-burger" id="navBurger" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../search.html">بحث</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <span class="eyebrow" data-rv><i></i>القسم العاشر</span>
+    <h1 data-rv>ديوان <span class="thin">مآب</span></h1>
+    <p data-rv>مساحة تكتب فيها الخواطر والفوائد والأدعية، وتتحفظ على جهازك بس.</p>
+    <div class="hair"></div>
+  </div>
+  <div class="note-form">
+    <textarea id="tx" placeholder="اكتب خاطرة أو فايدة أو دعاء…" aria-label="نص التدوينة"></textarea>
+    <div class="line">
+      <div class="chips" id="types">
+        <button class="chip" data-t="خاطرة" aria-pressed="true">خاطرة</button>
+        <button class="chip" data-t="فايدة" aria-pressed="false">فايدة</button>
+        <button class="chip" data-t="دعاء" aria-pressed="false">دعاء</button>
+      </div>
+      <input id="src" type="text" placeholder="المصدر (اختياري)" aria-label="المصدر">
+      <button class="btn btn-primary" id="save">احفظ</button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="chips" id="filter">
+      <button class="chip" data-f="all" aria-pressed="true">الكل</button>
+      <button class="chip" data-f="خاطرة" aria-pressed="false">خاطرة</button>
+      <button class="chip" data-f="فايدة" aria-pressed="false">فايدة</button>
+      <button class="chip" data-f="دعاء" aria-pressed="false">دعاء</button>
+    </div>
+  </div>
+  <div id="list"></div>
+  <div class="state" id="empty" hidden>
+    <b>مفكرتك لسه فاضية</b>
+    أي حاجة تكتبها هنا بتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.
+  </div>
+
+  <footer class="foot">
+    <span>مَآب · معاينة تصميم ديوان مآب</span>
+    <span>الحفظ على الجهاز (localStorage)</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'journal';
+  var type = 'خاطرة', filter = 'all';
+  var listEl = document.getElementById('list'), empty = document.getElementById('empty');
+  var tx = document.getElementById('tx'), src = document.getElementById('src');
+
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+
+  function render() {
+    var all = get();
+    var list = all.filter(function (x) { return filter === 'all' || x.type === filter; });
+    listEl.innerHTML = list.map(function (x) {
+      return '<article class="note"><div class="ty">' + x.type + '</div><p>' + x.text.replace(/</g, '&lt;') + '</p>' +
+        (x.src ? '<div class="src">' + x.src.replace(/</g, '&lt;') + '</div>' : '') +
+        '<div class="acts"><button type="button" data-copy="' + x.id + '">انسخ</button>' +
+        '<button type="button" data-del="' + x.id + '">امسح</button></div></article>';
+    }).join('');
+    empty.hidden = list.length > 0;
+  }
+
+  document.getElementById('types').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    type = b.getAttribute('data-t');
+    [].forEach.call(this.children, function (c) { c.setAttribute('aria-pressed', c === b); });
+  });
+  document.getElementById('filter').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    filter = b.getAttribute('data-f');
+    [].forEach.call(this.children, function (c) { c.setAttribute('aria-pressed', c === b); });
+    render();
+  });
+  document.getElementById('save').addEventListener('click', function () {
+    var t = tx.value.trim();
+    if (!t) { tx.focus(); return; }
+    set([{ id: 'j' + Date.now(), type: type, text: t, src: src.value.trim(), ts: Date.now() }].concat(get()));
+    tx.value = ''; src.value = '';
+    render();
+  });
+  listEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var id = b.getAttribute('data-copy') || b.getAttribute('data-del');
+    var all = get(), item = all.filter(function (x) { return x.id === id; })[0];
+    if (!item) return;
+    if (b.hasAttribute('data-del')) { set(all.filter(function (x) { return x.id !== id; })); render(); return; }
+    var txt = item.text + (item.src ? '\n[' + item.src + ']' : '');
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    b.textContent = 'اتنسخ ✓';
+  });
+  render();
+})();
+</script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

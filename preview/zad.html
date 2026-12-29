@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>شهر رمضان — معاينة | مَآب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/section.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="مَآب"><img src="assets/mark-silver.png" alt="مَآب"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="quran.html">القرآن</a>
+      <a href="hadith.html">الحديث</a>
+      <a href="azkar.html">الأذكار</a>
+      <a href="library.html">المكتبة</a>
+      <a href="salah.html">المواقيت</a>
+      <a href="quiz.html">المسابقات</a>
+    </nav>
+    <button class="nav-burger" id="navBurger" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../search.html">بحث</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <span class="eyebrow" data-rv><i></i>القسم الثاني عشر</span>
+    <h1 data-rv>شهر <span class="thin">رمضان</span></h1>
+    <p data-rv>استعداد الشهر: خطة الختم، وأدعية الصيام والقيام، ومراجعة الحفظ.</p>
+    <div class="hair"></div>
+  </div>
+  <div class="next-prayer" style="margin-bottom:var(--s-6)">
+    <div class="lbl">شهر رمضان المبارك</div>
+    <div class="nm">نلتقي في رمضان</div>
+    <div class="mt" style="max-width:52ch;font-size:var(--t-16);line-height:1.9">ليس مجرد شهر يمضي، بل فرصة جديدة قد تغيّر حياتك. نستعد لاستقبال شهر القرآن، شهر الرحمة والمغفرة والعتق من النار.</div>
+  </div>
+  <h2 style="font-family:var(--f-ui);font-size:var(--t-26);margin:0 0 var(--s-4)">اللي جاي في الشهر</h2>
+  <div class="rows" id="z"></div>
+
+  <footer class="foot">
+    <span>مَآب · معاينة تصميم شهر رمضان</span>
+    <span>صفحة موسمية</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var Z = [
+    ['خطة الختم', 'جدول يومي يخليك تخلّص القرآن في الشهر', '../khatm.html'],
+    ['أذكار وأدعية الشهر', 'أدعية الصيام والقيام وأدعية ليلة القدر', 'azkar.html'],
+    ['تسميع الحفظ', 'راجع محفوظك جزء بجزء', '../tasmee.html'],
+    ['أسئلة رمضان', 'اختبارات في الصيام والقيام وفضل الشهر', 'quiz.html']
+  ];
+  document.getElementById('z').innerHTML = Z.map(function (x) {
+    return '<a class="row-c" href="' + x[2] + '"><span class="t"><b>' + x[0] + '</b><span>' + x[1] + '</span></span>' +
+      '<span class="go"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span></a>';
+  }).join('');
+})();
+</script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

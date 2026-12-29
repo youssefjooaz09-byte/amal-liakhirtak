@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>القصص الإسلامية — معاينة | مَآب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/section.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="مَآب"><img src="assets/mark-silver.png" alt="مَآب"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="quran.html">القرآن</a>
+      <a href="hadith.html">الحديث</a>
+      <a href="azkar.html">الأذكار</a>
+      <a href="library.html">المكتبة</a>
+      <a href="salah.html">المواقيت</a>
+      <a href="quiz.html">المسابقات</a>
+    </nav>
+    <button class="nav-burger" id="navBurger" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../search.html">بحث</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <span class="eyebrow" data-rv><i></i>القسم الثامن</span>
+    <h1 data-rv>القصص <span class="thin">الإسلامية</span></h1>
+    <p data-rv>قصص الأنبياء والسيرة، أبواب مرتبة، وكل باب بيتفتح وتقرأه في نفس الصفحة.</p>
+    <div class="hair"></div>
+  </div>
+  <div class="bookbar" id="parts"></div>
+  <div class="rows" id="rows" aria-live="polite"></div>
+  <div id="reader" hidden></div>
+
+  <footer class="foot">
+    <span>مَآب · معاينة تصميم القصص الإسلامية</span>
+    <span>النص: قصص الأنبياء لابن كثير</span>
+  </footer>
+</main>
+<script src="../data/qisas.js"></script>
+<script>
+(function () {
+  'use strict';
+  var Q = window.QISAS || [];
+  var partsEl = document.getElementById('parts'), rowsEl = document.getElementById('rows'), reader = document.getElementById('reader');
+  var cur = 0;
+  function renderParts() {
+    partsEl.innerHTML = Q.map(function (p, i) {
+      return '<button class="chip" type="button" data-i="' + i + '" aria-pressed="' + (i === cur) + '">' + p.title + '</button>';
+    }).join('');
+  }
+  function render() {
+    var secs = (Q[cur] || {}).secs || [];
+    reader.hidden = true; rowsEl.hidden = false;
+    rowsEl.innerHTML = secs.map(function (s, i) {
+      return '<button class="row-c" type="button" data-s="' + i + '" style="text-align:start;cursor:pointer">' +
+        '<span class="t"><b>' + s.t + '</b></span>' +
+        '<span class="go"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span></button>';
+    }).join('');
+  }
+  function open(i) {
+    var s = (Q[cur].secs || [])[i]; if (!s) return;
+    reader.innerHTML = '<div class="story"><h3>' + s.t + '</h3>' +
+      (s.p || []).map(function (t) { return '<p>' + t + '</p>'; }).join('') +
+      '<div class="qfoot"><button class="btn btn-ghost" id="back">رجوع للفهرس</button></div></div>';
+    reader.hidden = false; rowsEl.hidden = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('back').addEventListener('click', render);
+  }
+  partsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    cur = +b.getAttribute('data-i'); renderParts(); render();
+  });
+  rowsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-s]'); if (!b) return;
+    open(+b.getAttribute('data-s'));
+  });
+  renderParts(); render();
+})();
+</script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

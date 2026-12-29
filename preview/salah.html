@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>مواقيت الصلاة — معاينة | مَآب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/section.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="مَآب"><img src="assets/mark-silver.png" alt="مَآب"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="quran.html">القرآن</a>
+      <a href="hadith.html">الحديث</a>
+      <a href="azkar.html">الأذكار</a>
+      <a href="library.html">المكتبة</a>
+      <a href="salah.html" aria-current="page">المواقيت</a>
+      <a href="quiz.html">المسابقات</a>
+    </nav>
+    <button class="nav-burger" id="navBurger" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../search.html">بحث</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <span class="eyebrow" data-rv><i></i>القسم الرابع</span>
+    <h1 data-rv>مواقيت <span class="thin">الصلاة</span></h1>
+    <p data-rv>المواقيت حسب مدينتك، والصلاة الجاية واضحة، واتجاه القبلة في نفس المكان.</p>
+    <div class="hair"></div>
+  </div>
+  <div class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="city" type="text" value="بني سويف" aria-label="المدينة">
+    </label>
+    <div class="chips">
+      <button class="chip" id="loc" aria-pressed="false">استخدم موقعي</button>
+    </div>
+  </div>
+
+  <div class="salah-hero">
+    <div class="next-prayer">
+      <div class="lbl">الصلاة الجاية</div>
+      <div class="nm" id="nextName">—</div>
+      <div class="tm" id="nextTime">—:—</div>
+      <div class="mt" id="nextMeta">المواقيت بتتحسب حسب المدينة والطريقة المختارة.</div>
+    </div>
+    <div class="times" id="times"></div>
+  </div>
+
+  <div class="state" id="err" hidden>
+    <b>تعذّر تحميل المواقيت</b>
+    في مشكلة في الاتصال بالخدمة. جرّب تاني، أو راجع إعدادات المدينة.
+    <div><button class="btn btn-ghost" id="retry">جرّب تاني</button></div>
+  </div>
+
+  <footer class="foot">
+    <span>مَآب · معاينة تصميم مواقيت الصلاة</span>
+    <span>المواقيت: api.aladhan.com</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  var CITIES = {'بني سويف': [29.0661, 31.0994], 'القاهرة': [30.0444, 31.2357], 'الإسكندرية': [31.2001, 29.9187], 'أسيوط': [27.1809, 31.1837], 'المنصورة': [31.0409, 31.3785]};
+  var NAMES = {Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء'};
+  var timesEl = document.getElementById('times'), errEl = document.getElementById('err');
+  var cityEl = document.getElementById('city'), nextName = document.getElementById('nextName');
+  var nextTime = document.getElementById('nextTime'), nextMeta = document.getElementById('nextMeta');
+
+  function coords() {
+    var c = CITIES[cityEl.value.trim()];
+    return c || CITIES['بني سويف'];
+  }
+  function load() {
+    errEl.hidden = true;
+    timesEl.innerHTML = '<div><b>جارٍ التحميل…</b><span></span></div>';
+    var d = new Date(), ds = d.getDate() + '-' + (d.getMonth() + 1) + '-' + d.getFullYear();
+    var c = coords();
+    fetch('https://api.aladhan.com/v1/timings/' + ds + '?latitude=' + c[0] + '&longitude=' + c[1] + '&method=5')
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (j) {
+        var T = j.data.timings;
+        var keys = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+        timesEl.innerHTML = keys.map(function (k) {
+          return '<div><b>' + NAMES[k] + '</b><span>' + ar(T[k].slice(0, 5)) + '</span></div>';
+        }).join('');
+        var now = d.getHours() * 60 + d.getMinutes(), best = null;
+        keys.forEach(function (k) {
+          var p = T[k].slice(0, 5).split(':'), m = (+p[0]) * 60 + (+p[1]);
+          if (k !== 'Sunrise' && m > now && (!best || m < best.m)) best = { k: k, m: m, t: T[k].slice(0, 5) };
+        });
+        if (best) { nextName.textContent = NAMES[best.k]; nextTime.textContent = ar(best.t); }
+        else { nextName.textContent = NAMES.Fajr; nextTime.textContent = ar(T.Fajr.slice(0, 5)); nextMeta.textContent = 'فجر بكرة، إن شاء الله.'; }
+      })
+      .catch(function () { timesEl.innerHTML = ''; errEl.hidden = false; });
+  }
+  document.getElementById('retry').addEventListener('click', load);
+  document.getElementById('loc').addEventListener('click', function () {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(function (p) {
+      CITIES['موقعي'] = [p.coords.latitude, p.coords.longitude];
+      cityEl.value = 'موقعي'; load();
+    });
+  });
+  cityEl.addEventListener('change', load);
+  load();
+})();
+</script>
+<script src="assets/shell.js"></script>
+</body>
+</html>
