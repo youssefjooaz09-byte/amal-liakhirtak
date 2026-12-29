@@ -8,6 +8,8 @@ self.onmessage=e=>{const d=e.data||{};
  if(d.type==='init'){chain=chain.then(init).catch(err=>self.postMessage({type:'error',message:String(err&&err.message||err)}));return}
  if(d.type==='run'){chain=chain.then(async()=>{try{
    const t0=Date.now();
-   const r=await asr(d.audio,{language:'ar',task:'transcribe',chunk_length_s:30,stride_length_s:5});
+   const dur=(d.audio&&d.audio.length||0)/16000;
+   const opt=dur>26?{language:'ar',task:'transcribe',chunk_length_s:30,stride_length_s:5}:{language:'ar',task:'transcribe'};
+   const r=await asr(d.audio,opt);
    self.postMessage({type:'done',text:r.text||'',sec:(Date.now()-t0)/1000});
  }catch(err){self.postMessage({type:'error',message:String(err&&err.message||err)})}});return}};

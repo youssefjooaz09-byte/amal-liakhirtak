@@ -243,20 +243,19 @@ const makeVid=url=>{killVid();const v=document.createElement('video');v.muted=tr
  const RAW=(RCL.list||RCL).filter(r=>r.server&&!RMAP[r.key]);
  let userFile=null,userData=null;
  const asrRun=async(file,onp)=>{
-  onp('تجهيز نموذج التفريغ (مرة واحدة، ~٨٠ ميجا)…');
-  await new Promise(r=>setTimeout(r,60));
-  const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');env.allowLocalModels=false;env.useBrowserCache=true;
-  const asr=await pipeline('automatic-speech-recognition','Xenova/whisper-base',{quantized:true,progress_callback:p=>{if(p&&p.status==='progress'&&p.progress)onp('تنزيل نموذج التفريغ '+Math.round(p.progress)+'%')}});
+  const w=new Worker('js/asr-worker.js',{type:'module'});
+  const wait=t=>new Promise((res,rej)=>{const h=e=>{const d=e.data||{};if(d.type===t){w.removeEventListener('message',h);res(d)}else if(d.type==='error'){w.removeEventListener('message',h);rej(new Error(d.message||'خطأ في التفريغ'))}};w.addEventListener('message',h)});
+  w.addEventListener('message',e=>{const d=e.data||{};if(d.type==='progress')onp('تنزيل نموذج التفريغ '+d.pct+'%')});
+  onp('تجهيز نموذج التفريغ…');w.postMessage({type:'init'});await wait('ready');
   onp('جارٍ قراءة الملف…');
   const ab=await file.arrayBuffer();const AC2=window.AudioContext||window.webkitAudioContext;const ac2=new AC2({sampleRate:16000});
   const b2=await ac2.decodeAudioData(ab);const len=Math.round(b2.duration*16000),ch0=b2.getChannelData(0);const mono=new Float32Array(len);
   for(let i=0;i<len;i++)mono[i]=ch0[Math.floor(i*b2.sampleRate/16000)]||0;
   try{ac2.close()}catch(e){}
   onp('جارٍ التفريغ… (الصوت '+Math.round(b2.duration)+' ثانية)');const t0=Date.now();
-  onp('جارٍ التفريغ… استنى، الصفحة هتتجمّد شوية — متقفلهاش.');
-  await new Promise(r=>setTimeout(r,80));
-  const tA=Date.now();const res=await asr(mono,{language:'ar',task:'transcribe',chunk_length_s:30,stride_length_s:5});
-  const asrSec=(Date.now()-tA)/1000;
+  const tA=Date.now();const tick=setInterval(()=>{onp('جارٍ التفريغ… '+Math.round((Date.now()-tA)/1000)+' ثانية')},500);
+  const dp=wait('done');w.postMessage({type:'run',audio:mono},[mono.buffer]);
+  const out=await dp;clearInterval(tick);const res={text:out.text};const asrSec=out.sec;try{w.terminate()}catch(e){}
   const nz=x=>x.replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A\s]/g,' ').replace(/\s+/g,' ').trim();
   let txt=nz(res.text);const bas=nz('بسم الله الرحمن الرحيم');const bi=txt.indexOf(bas);if(bi===0)txt=txt.slice(bas.length).trim();else if(bi>0&&bi<25)txt=(txt.slice(0,bi)+' '+txt.slice(bi+bas.length)).trim();
   const T=txt.split(' ').filter(w=>w.length>1);
@@ -350,7 +349,7 @@ const makeVid=url=>{killVid();const v=document.createElement('video');v.muted=tr
  $('#vasr').onclick=async()=>{const f=$('#vfile').files&&$('#vfile').files[0];if(!f){$('#vasrs').textContent='اختر ملف صوت أولًا.';return}
   const stt=m=>{$('#vasrs').textContent=m};$('#vasr').disabled=true;$('#vres').textContent='';userFile=f;userData=null;
   try{const r=await asrRun(f,stt);userData=r;
-   $('#vres').innerHTML='<b>'+esc(r.name)+': من آية '+AR(r.ayah)+' إلى آية '+AR(r.endAyah)+'</b> · الثقة '+AR(Math.round(r.sc*100))+'% · كلمات '+AR(r.tokens)+' · التفريغ '+AR(Math.round(r.asrSec))+' ثانية · الصوت '+AR(Math.round(r.dur))+' ثانية<br><span class="muted">لو الأرقام مش مظبوطة عدّلها في «من / إلى» فوق.</span>';
+   $('#vres').innerHTML='<b>'+esc(r.name)+': من آية '+AR(r.ayah)+' إلى آية '+AR(r.endAyah)+'</b> · الثقة '+AR(Math.round(r.sc*100))+'% · كلمات '+AR(r.tokens)+' · التفريغ '+AR(Math.round(r.asrSec))+' ثانية · الصوت '+AR(Math.round(r.dur))+' ثانية<br><span class="muted">لو الأرقام مش مظبوطة عدّلها في «من / إلى» فوق.</span><details style="margin-top:4px"><summary style="cursor:pointer">النص المفرّغ</summary><div style="font-size:.78rem">'+esc(r.text||'')+'</div></details>';
    if($('#va'))$('#va').value=r.ayah;if($('#vb'))$('#vb').value=r.endAyah;
    const vr=$('#vr');if(vr)vr.value='usr';
    stt('تم. اختار «صوت من جهازك» في قائمة الصوت واضغط إنشاء الفيديو.');
