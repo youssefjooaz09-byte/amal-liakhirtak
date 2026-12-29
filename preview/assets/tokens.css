@@ -18,15 +18,17 @@
   --silver-3:#8E99AB;
   --silver-4:#5C6675;
 
-  /* metal gradient */
-  --metal:linear-gradient(135deg,#FFFFFF 0%,#EAEDF2 16%,#B4BDCB 40%,#FFFFFF 54%,#CBD3DF 76%,#939DAD 100%);
+  /* metal — one light direction, satin for UI chrome (buttons, active chips) */
+  --metal:linear-gradient(180deg,#DEE4ED 0%,#C6CED9 52%,#AEB8C6 100%);
+  /* metal — the mark: brighter chrome, single light source from top-right */
+  --metal-mark:linear-gradient(200deg,#FFFFFF 0%,#DCE3ED 26%,#9AA5B6 50%,#EEF3F9 64%,#B4BECB 100%);
   --metal-line:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));
 
   /* glass */
-  --glass:rgba(243,239,230,.05);
-  --glass-2:rgba(243,239,230,.08);
-  --hair:rgba(243,239,230,.11);
-  --hair-strong:rgba(243,239,230,.19);
+  --glass:rgba(243,239,230,.065);
+  --glass-2:rgba(243,239,230,.10);
+  --hair:rgba(243,239,230,.145);
+  --hair-strong:rgba(243,239,230,.245);
   --glow:rgba(120,170,255,.18);
   --glow-strong:rgba(120,170,255,.35);
 
@@ -88,13 +90,19 @@ body{
   text-decoration:none;cursor:pointer;border:1px solid transparent;
   transition:transform var(--d-ui) var(--e-ui),box-shadow var(--d-ui) var(--e-ui),background var(--d-ui) var(--e-ui);
 }
-.btn-primary{background:var(--metal);color:#0A1424;box-shadow:0 10px 30px -12px rgba(255,255,255,.35)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -14px rgba(255,255,255,.45)}
+.btn-primary{background:var(--metal);color:#0A1424;box-shadow:0 8px 24px -14px rgba(255,255,255,.22)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -16px rgba(255,255,255,.3)}
+
+/* the mark: one silver source for header, hero, footer, intro */
+.mark-silver{display:block;aspect-ratio:444/362;background:var(--metal-mark);
+  -webkit-mask-image:url(mark-silver.png);mask-image:url(mark-silver.png);
+  -webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center}
 .btn-ghost{background:var(--glass);color:var(--text);border-color:var(--hair-strong);backdrop-filter:blur(8px)}
 .btn-ghost:hover{background:var(--glass-2);transform:translateY(-2px)}
 
 .card{
-  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+  background:linear-gradient(180deg,rgba(255,255,255,.078),rgba(255,255,255,.034));
   border:1px solid var(--hair);
   border-radius:var(--r-3);
   box-shadow:var(--sh-1);
