@@ -1,0 +1,107 @@
+/* ============================================================
+   مآب — Design tokens · Midnight Blue × Silver
+   Preview build. Nothing here touches the live site.
+   ============================================================ */
+:root{
+  /* ink & depth */
+  --abyss:#05090F;
+  --night:#060B14;
+  --navy:#0A1424;
+  --navy-2:#0E1D33;
+  --royal:#12305C;
+  --royal-soft:rgba(18,48,92,.55);
+
+  /* silver */
+  --white:#F7F9FC;
+  --silver-1:#E8ECF2;
+  --silver-2:#C3CBD8;
+  --silver-3:#8E99AB;
+  --silver-4:#5C6675;
+
+  /* metal gradient */
+  --metal:linear-gradient(180deg,#FFFFFF 0%,#DCE3EC 45%,#B9C3D2 100%);
+  --metal-line:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));
+
+  /* glass */
+  --glass:rgba(255,255,255,.045);
+  --glass-2:rgba(255,255,255,.07);
+  --hair:rgba(255,255,255,.09);
+  --hair-strong:rgba(255,255,255,.16);
+  --glow:rgba(120,170,255,.18);
+  --glow-strong:rgba(120,170,255,.35);
+
+  /* text */
+  --text:#F7F9FC;
+  --text-2:#C3CBD8;
+  --text-3:#8E99AB;
+
+  /* type */
+  --f-display:"Amiri","Aref Ruqaa",serif;
+  --f-ui:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic","Alexandria",system-ui,sans-serif;
+
+  --t-12:12px; --t-14:14px; --t-16:16px; --t-18:18px;
+  --t-21:21px; --t-26:26px; --t-32:32px; --t-40:40px;
+  --t-52:52px; --t-64:64px;
+
+  /* space (4px base) */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px;
+  --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px;
+
+  /* radius */
+  --r-1:10px; --r-2:14px; --r-3:20px; --r-4:28px; --r-pill:999px;
+
+  /* shadow */
+  --sh-1:0 2px 10px rgba(0,0,0,.35);
+  --sh-2:0 18px 44px -24px rgba(0,0,0,.85);
+  --sh-glow:0 0 0 1px rgba(120,170,255,.10),0 24px 60px -32px rgba(18,48,92,.9);
+
+  /* motion */
+  --e-out:cubic-bezier(.22,1,.36,1);
+  --e-ui:cubic-bezier(.4,0,.2,1);
+  --d-ui:180ms; --d-card:280ms; --d-enter:650ms;
+  --stagger:60ms;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--night);
+  color:var(--text);
+  font-family:var(--f-body);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ---------- shared primitives ---------- */
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 26px;border-radius:var(--r-pill);
+  font-family:var(--f-ui);font-weight:600;font-size:var(--t-16);
+  text-decoration:none;cursor:pointer;border:1px solid transparent;
+  transition:transform var(--d-ui) var(--e-ui),box-shadow var(--d-ui) var(--e-ui),background var(--d-ui) var(--e-ui);
+}
+.btn-primary{background:var(--metal);color:#0A1424;box-shadow:0 10px 30px -12px rgba(255,255,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -14px rgba(255,255,255,.45)}
+.btn-ghost{background:var(--glass);color:var(--text);border-color:var(--hair-strong);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:var(--glass-2);transform:translateY(-2px)}
+
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+  border:1px solid var(--hair);
+  border-radius:var(--r-3);
+  box-shadow:var(--sh-1);
+  backdrop-filter:blur(10px);
+}
+
+/* reveal */
+[data-rv]{opacity:0;transform:translateY(12px);transition:opacity var(--d-enter) var(--e-out),transform var(--d-enter) var(--e-out)}
+[data-rv].in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:120ms !important}
+  [data-rv]{opacity:1 !important;transform:none !important}
+  .intro{display:none !important}
+}
