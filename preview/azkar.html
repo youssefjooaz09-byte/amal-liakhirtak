@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>الأذكار والأدعية — معاينة | مَآب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/section.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="مَآب"><img src="assets/mark-silver.png" alt="مَآب"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="quran.html">القرآن</a>
+      <a href="../hadith.html">الحديث</a>
+      <a href="azkar.html" aria-current="page">الأذكار</a>
+      <a href="../library.html">المكتبة</a>
+      <a href="../salah.html">المواقيت</a>
+      <a href="quiz.html">المسابقات</a>
+    </nav>
+    <button class="nav-burger" id="navBurger" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../search.html">بحث</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <span class="eyebrow" data-rv><i></i>القسم الثالث</span>
+    <h1 data-rv>الأذكار <span class="thin">والأدعية</span></h1>
+    <p data-rv>أذكار الصباح والمساء، وأدعية اليوم والليلة والسفر والصلاة، بعدّاد يساعدك تخلّص الورد.</p>
+    <div class="hair"></div>
+  </div>
+
+  <div class="azkar-layout">
+    <aside class="cats">
+      <div class="s"><input id="catq" type="search" placeholder="ابحث في الأبواب" autocomplete="off" aria-label="ابحث في أبواب الأذكار"></div>
+      <ul id="cats"></ul>
+    </aside>
+    <section class="azkar-main" aria-live="polite">
+      <h2 id="catTitle">—</h2>
+      <div id="items"></div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span>مَآب · معاينة تصميم قسم الأذكار</span>
+    <span>الأذكار: حصن المسلم</span>
+  </footer>
+</main>
+
+<script src="../data/adhkar.js"></script>
+<script>
+(function () {
+  'use strict';
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  var data = window.ADHKAR || [];
+  var catsEl = document.getElementById('cats'), itemsEl = document.getElementById('items');
+  var titleEl = document.getElementById('catTitle'), catq = document.getElementById('catq');
+  var current = 0;
+
+  function renderCats() {
+    var q = catq.value.trim();
+    var html = '';
+    data.forEach(function (c, i) {
+      if (q && c.cat.indexOf(q) === -1) return;
+      html += '<li><button type="button" data-i="' + i + '" aria-current="' + (i === current) + '">' + c.cat + '</button></li>';
+    });
+    catsEl.innerHTML = html || '<li><button type="button" disabled>مفيش باب بالاسم ده</button></li>';
+  }
+
+  function renderItems() {
+    var c = data[current];
+    if (!c) { titleEl.textContent = '—'; itemsEl.innerHTML = ''; return; }
+    titleEl.textContent = c.cat;
+    itemsEl.innerHTML = c.items.map(function (it, i) {
+      var n = it.c || 1;
+      return '<article class="dhikr" data-i="' + i + '">' +
+        '<p>' + it.t + '</p>' +
+        '<div class="row">' +
+          (n > 1 ? '<span class="times">× ' + ar(n) + '</span>' : '') +
+          '<button class="count" type="button" data-need="' + n + '">' +
+            (n > 1 ? 'التكرار ' + ar(0) + ' / ' + ar(n) : 'خلّصته') +
+          '</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  catsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]'); if (!b) return;
+    current = +b.getAttribute('data-i');
+    renderCats(); renderItems();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  catq.addEventListener('input', renderCats);
+
+  itemsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.count'); if (!b) return;
+    var card = b.closest('.dhikr');
+    var need = +b.getAttribute('data-need');
+    var done = (+b.getAttribute('data-done') || 0) + 1;
+    b.setAttribute('data-done', done);
+    if (done >= need) {
+      b.textContent = need > 1 ? 'تم ✓ ' + ar(need) + ' / ' + ar(need) : 'تم ✓';
+      card.classList.add('done');
+    } else {
+      b.textContent = 'التكرار ' + ar(done) + ' / ' + ar(need);
+    }
+  });
+
+  renderCats(); renderItems();
+})();
+</script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

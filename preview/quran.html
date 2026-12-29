@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>القرآن الكريم — معاينة | مَآب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/section.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="مَآب"><img src="assets/mark-silver.png" alt="مَآب"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="quran.html" aria-current="page">القرآن</a>
+      <a href="../hadith.html">الحديث</a>
+      <a href="azkar.html">الأذكار</a>
+      <a href="../library.html">المكتبة</a>
+      <a href="../salah.html">المواقيت</a>
+      <a href="quiz.html">المسابقات</a>
+    </nav>
+    <button class="nav-burger" id="navBurger" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../search.html">بحث</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <span class="eyebrow" data-rv><i></i>القسم الأول</span>
+    <h1 data-rv>القرآن <span class="thin">الكريم</span></h1>
+    <p data-rv>السور كاملة بنص مصحف المدينة برواية حفص، مع التفسير الميسر والاستماع لعدد من القرّاء.</p>
+    <div class="hair"></div>
+  </div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off" aria-label="ابحث عن سورة">
+    </label>
+    <div class="chips" id="chips">
+      <button class="chip" data-type="all" aria-pressed="true">الكل</button>
+      <button class="chip" data-type="مكية" aria-pressed="false">مكية</button>
+      <button class="chip" data-type="مدنية" aria-pressed="false">مدنية</button>
+    </div>
+  </div>
+
+  <div class="surah-grid" id="grid" aria-live="polite"></div>
+
+  <div class="state" id="empty" hidden>
+    <b>مفيش سورة بالاسم ده</b>
+    جرّب اسم تاني، أو امسح البحث وارجع للكل.
+    <div><button class="btn btn-ghost" id="clear">امسح البحث</button></div>
+  </div>
+
+  <footer class="foot">
+    <span>مَآب · معاينة تصميم قسم القرآن</span>
+    <span>النص: مصحف المدينة، رواية حفص</span>
+  </footer>
+</main>
+
+<script src="../data/quran.js"></script>
+<script>
+(function () {
+  'use strict';
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  var all = window.QURAN || [];
+  var grid = document.getElementById('grid'), empty = document.getElementById('empty');
+  var input = document.getElementById('q'), chips = document.getElementById('chips');
+  var type = 'all';
+
+  function ayahs(n) {
+    if (n === 1) return 'آية واحدة';
+    if (n === 2) return 'آيتان';
+    if (n <= 10) return ar(n) + ' آيات';
+    return ar(n) + ' آية';
+  }
+  function norm(s) { return (s || '').replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '').replace(/[أإآ]/g, 'ا').trim().toLowerCase(); }
+
+  function render() {
+    var q = norm(input.value);
+    var list = all.filter(function (s) {
+      if (type !== 'all' && s.type !== type) return false;
+      if (!q) return true;
+      return norm(s.name).indexOf(q) > -1 || norm(s.en).indexOf(q) > -1 || ar(s.n) === q || String(s.n) === q;
+    });
+    grid.innerHTML = list.map(function (s) {
+      return '<a class="surah" href="../quran.html">' +
+        '<span class="num">' + ar(s.n) + '</span>' +
+        '<span class="t"><b>' + s.name + '</b><span class="m"><span>' + s.type + '</span><i>·</i><span>' + ar(s.count) + ' آية</span></span></span>' +
+      '</a>';
+    }).join('');
+    empty.hidden = list.length > 0;
+    grid.hidden = list.length === 0;
+  }
+
+  input.addEventListener('input', render);
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    type = b.getAttribute('data-type');
+    [].forEach.call(chips.children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+    render();
+  });
+  document.getElementById('clear').addEventListener('click', function () {
+    input.value = ''; type = 'all';
+    [].forEach.call(chips.children, function (c, i) { c.setAttribute('aria-pressed', i === 0 ? 'true' : 'false'); });
+    render(); input.focus();
+  });
+  render();
+})();
+</script>
+<script src="assets/shell.js"></script>
+</body>
+</html>
