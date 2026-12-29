@@ -489,8 +489,11 @@ app.innerHTML=crumbs([['القرّاء','reciters.html'],['مدرسة التلا
  <div id="og"></div>
  <div class="notice" style="margin-top:12px"><b>لم نجد له تسجيلًا:</b> ${D.missing.map(m=>esc(m[0])+' ('+esc(m[1])+')').join(' · ')}</div>`;
  let letter='all',shown={};
- const rowsOf=(k,list,n)=>{const rn=(IX.find(x=>x.key===k)||{}).name||'';return list.slice(0,n).map(t=>{const i=(cache[k]||[]).indexOf(t);const c=clean(t.t,t.s,rn);
-  return `<div class="os-row"><button type="button" class="os-p" data-play="${k}:${i}" aria-label="تشغيل">▶</button><span class="os-n">${lbl(t)}${c?'<em>'+esc(c)+'</em>':''}</span><button type="button" class="os-d" data-dl="${k}:${i}" aria-label="تنزيل التلاوة">⬇</button></div>`}).join('')};
+ const fmtD=d=>{if(!d)return '';const m=Math.floor(d/60),ss=Math.floor(d%60);return AR(m)+':'+AR(String(ss).padStart(2,'0'))};
+ const rowsOf=(k,list,n)=>{const rn=(IX.find(x=>x.key===k)||{}).name||'';return list.slice(0,n).map(t=>{const i=(cache[k]||[]).indexOf(t);const c=clean(t.t,t.s,rn);const du=fmtD(t.d);
+  const head=t.s&&Q[t.s-1]?'سورة '+esc(Q[t.s-1].name):'تلاوة '+AR(i+1);
+  const sub=(c&&norm(c)!==norm(Q[(t.s||0)-1]?Q[(t.s||0)-1].name:''))?c:du;
+  return `<div class="os-row"><button type="button" class="os-p" data-play="${k}:${i}" aria-label="تشغيل">▶</button><span class="os-n"><b>${head}</b>${sub?'<em>'+esc(sub)+'</em>':''}</span><button type="button" class="os-d" data-dl="${k}:${i}" aria-label="تنزيل التلاوة">⬇</button></div>`}).join('')};
  const fillRows=k=>{const box=document.querySelector('[data-list="'+k+'"]');if(!box)return;
   const tr=cache[k]||[];const f=norm(qs);const list=tr.filter(t=>!f||norm(t.t).includes(f)||(t.s&&norm(Q[t.s-1]?Q[t.s-1].name:'').includes(f)));
   const n=shown[k]||8;
