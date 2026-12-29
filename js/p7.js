@@ -387,7 +387,7 @@ Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG
 #egp.on{display:block}
 #egp,#egp *{transform:none!important}
 #egp[data-mb-rv]{opacity:1!important}
-#egp .egp-in{max-width:1080px;margin:auto;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+#egp .egp-in{max-width:1080px;margin:auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,420px) auto;align-items:center;gap:8px 12px}
 #egp .egp-meta{min-width:0;display:flex;align-items:baseline;gap:7px;line-height:1.5;overflow:hidden}
 #egp .egp-meta b{font-size:.95rem;font-weight:700;color:#F6F1E4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
@@ -407,10 +407,29 @@ Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG
   #egp .egp-in{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
   #egp .egp-meta{grid-column:1;grid-row:1}
   #egp .egp-x{grid-column:2;grid-row:1;width:30px;height:30px}
-  #egp audio{grid-column:1/-1;grid-row:2;height:36px}
-  #egp .egp-ctl{grid-column:1/-1;grid-row:3;justify-content:space-between;gap:4px}
+  #egp audio{grid-column:1/-1;grid-row:2;height:32px}
+  #egp .egp-ctl{grid-column:1/-1;grid-row:3;justify-content:space-between;gap:4px;margin-top:-2px}
   #egp .egp-ctl button{width:32px;height:32px}
   #egp select{height:32px}
+}
+#egp .egp-pp,#egp .egp-bar{display:none}
+#egp .egp-m{width:34px;height:34px;flex:none;border-radius:10px;cursor:pointer;border:1px solid rgba(201,162,75,.4);background:rgba(255,255,255,.05);color:#F6F1E4;font-size:1rem;line-height:1;display:grid;place-items:center;font-family:inherit;padding:0}
+#egp .egp-m:hover{border-color:rgba(201,162,75,.8);background:rgba(255,255,255,.1)}
+#egp.mini{background:linear-gradient(180deg,#0d1830,#132138);border-top:1px solid rgba(201,162,75,.6)}
+#egp.mini .egp-in{grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-rows:auto 3px;gap:5px 8px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));align-items:center}
+#egp.mini .egp-meta{grid-area:1/1/2/2;grid-column:1;grid-row:1}
+#egp.mini .egp-pp{grid-area:1/2/2/3;grid-column:2;grid-row:1}
+#egp.mini .egp-m{grid-area:1/3/2/4;grid-column:3;grid-row:1}
+#egp.mini .egp-x{grid-area:1/4/2/5;grid-column:4;grid-row:1}
+#egp.mini .egp-bar{grid-area:2/1/3/5;grid-column:1/-1;grid-row:2}
+#egp.mini audio,#egp.mini .egp-ctl,#egp.mini .egp-meta span{display:none}
+#egp.mini .egp-meta b{font-size:.85rem}
+#egp.mini .egp-pp{display:grid;width:30px;height:30px;flex:none;border-radius:50%;cursor:pointer;border:1px solid rgba(201,162,75,.55);background:rgba(255,255,255,.06);color:#F6F1E4;font-size:.85rem;line-height:1;place-items:center;font-family:inherit;padding:0}
+#egp.mini .egp-bar{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}
+#egp.mini .egp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a24b,#e6cf95);transition:width .25s linear}
+#egp.mini .egp-m,#egp.mini .egp-x{width:30px;height:30px}
+@media (max-width:700px){
+  #egp.mini .egp-in{grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-rows:auto 3px;gap:5px 7px}
 }
 </style>
  <div id="egp" role="region" aria-label="مشغل التلاوة"><div class="egp-in">
@@ -424,6 +443,9 @@ Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG
    <button type="button" data-eg="sh" aria-label="مشاركة التلاوة">⤴</button>
   </div>
   <audio id="egau" controls preload="none"></audio>
+  <button class="egp-pp" id="egpp" type="button" aria-label="تشغيل أو إيقاف">⏸</button>
+  <div class="egp-bar"><i id="egpb"></i></div>
+  <button class="egp-m" id="egpm" type="button" aria-label="تصغير المشغل" aria-expanded="true">⌄</button>
   <button class="egp-x" id="egpx" type="button" aria-label="إغلاق المشغل">✕</button>
  </div></div>
  <div id="og"></div>
@@ -455,14 +477,21 @@ Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG
    const pv=document.querySelector('[data-eg="prev"]'),nx=document.querySelector('[data-eg="next"]');
    if(pv)pv.disabled=!(EG.list.length&&EG.idx>0);if(nx)nx.disabled=!(EG.list.length&&EG.idx>-1&&EG.idx<EG.list.length-1)};
  const egpApply=()=>{const a=$('#egau');if(!a)return;const sp=+LS.get('prate',1)||1;a.playbackRate=sp;const sel=$('#egpspeed');if(sel)sel.value=String(sp)};
+ const egpMiniOn=()=>String(LS.get('egpMini',0))==='1';
+ const egpSetMini=v=>{const p=$('#egp');if(!p)return;p.classList.toggle('mini',!!v);LS.set('egpMini',v?1:0);const m=$('#egpm');if(m){m.textContent=v?'⌃':'⌄';m.setAttribute('aria-label',v?'تكبير المشغل':'تصغير المشغل');m.setAttribute('aria-expanded',v?'false':'true')}egpFit()};
+ const egpProg=()=>{const a=$('#egau'),b=$('#egpb');if(!a||!b)return;b.style.width=(a.duration&&isFinite(a.duration)?Math.min(100,a.currentTime/a.duration*100):0)+'%'};
+ const egpPP=()=>{const a=$('#egau'),b=$('#egpp');if(!a)return;const ic=a.paused?'▶':'⏸';if(b){b.textContent=ic;b.setAttribute('aria-label',a.paused?'تشغيل':'إيقاف')}};
  const egpPlay=(u,opt)=>{const p=$('#egp'),a=$('#egau');if(!p||!a)return;
    if(opt){EG.url=u;EG.surah=opt.surah||'';EG.reciter=opt.reciter||'';EG.list=opt.list||[];EG.idx=typeof opt.idx==='number'?opt.idx:-1;EG.key=opt.key||''}
    else EG.url=u;
-   egpFit();p.classList.add('on');egpLabel();a.src=u;egpApply();
+   egpFit();p.classList.add('on');egpLabel();a.src=u;egpApply();egpSetMini(egpMiniOn());egpProg();
    a.play().catch(()=>toast('تعذر تشغيل التلاوة'));
    let n=0;const tk=setInterval(()=>{egpFit();if(++n>13)clearInterval(tk)},150)};
  const egpClose=()=>{const p=$('#egp'),a=$('#egau');if(!p||!a)return;a.pause();a.removeAttribute('src');try{a.load()}catch(e){}p.classList.remove('on')};
  const egpStep=d=>{if(!EG.list.length)return;const j=EG.idx+d;const t=EG.list[j];if(!t)return;const s=t.s?('سورة '+Q[t.s-1].name):clean(t.t,t.s);egpPlay(t.u,{surah:s,reciter:EG.reciter,list:EG.list,idx:j,key:EG.key})};
+ const egpm=$('#egpm');if(egpm)egpm.onclick=()=>egpSetMini(!$('#egp').classList.contains('mini'));
+ const egpp=$('#egpp');if(egpp)egpp.onclick=()=>{const a=$('#egau');if(!a)return;if(a.paused){a.play().catch(()=>{})}else{a.pause()}egpPP()};
+ const egau2=$('#egau');if(egau2){egau2.addEventListener('timeupdate',egpProg);egau2.addEventListener('play',egpPP);egau2.addEventListener('pause',egpPP);egau2.addEventListener('loadedmetadata',egpProg);egau2.addEventListener('ended',egpPP)}
  const egpx=$('#egpx');if(egpx)egpx.onclick=egpClose;
  document.querySelectorAll('#egp [data-eg]').forEach(bt=>{bt.onclick=()=>{const w=bt.dataset.eg,a=$('#egau');
    if(w==='prev')return egpStep(-1);
@@ -475,7 +504,7 @@ Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG
      else window.open(EG.url,'_blank','noopener');
      return}}});
  const egpSp=$('#egpspeed');if(egpSp){egpSp.onchange=()=>{const a=$('#egau');if(a)a.playbackRate=+egpSp.value;LS.set('prate',+egpSp.value)}};
- egpMount();egpApply();
+ egpMount();egpApply();egpSetMini(egpMiniOn());egpPP();
  draw();$('#oq').oninput=e=>{qs=e.target.value.trim();draw()};$('#oc').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;who=b.dataset.w;$$('#oc .btn').forEach(x=>x.classList.toggle('gold',x===b));draw()};
 };
 };
