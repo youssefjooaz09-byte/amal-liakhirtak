@@ -1,6 +1,5 @@
 window.AmalExtra5=function(API){
 const {Pages,app,$,$$,LS,AR,esc,norm,loadScript,needQ,toast,crumbs}=API;
-if(window.AmalI18n)window.AmalI18n();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const COLN={bukhari:'صحيح البخاري',muslim:'صحيح مسلم',nawawi:'الأربعون النووية',qudsi:'الأحاديث القدسية',abudawud:'سنن أبي داود',tirmidhi:'جامع الترمذي',nasai:'سنن النسائي',ibnmajah:'سنن ابن ماجه',malik:'موطأ مالك'};
 /* ---------- global search ---------- */
@@ -70,7 +69,6 @@ Pages.settings=async()=>{const R=await loadScript('data/reciters.js','RECITERS')
  <div class="toolbar"><label>حجم خط المصحف</label><input type="range" id="stf" min="1.2" max="4" step="0.2"><span id="stfv" class="muted"></span></div>
  <div class="toolbar"><label>القارئ الافتراضي</label><select class="field" id="str">${rl.map(r=>`<option value="${esc(r.key)}">${esc(r.name)}</option>`).join('')}</select></div>
  <div class="toolbar"><label>طريقة حساب المواقيت</label><select class="field" id="stp">${METHODS.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('')}</select></div></div>
- <div class="toolbar"><label>اللغة</label><select class="field" id="stl"><option value="ar">العربية</option><option value="en">English</option></select></div>
  <div class="card setc"><h3>القراءة والخط</h3>
  <div class="toolbar"><label>حجم الخط في كل الموقع (الأحاديث والقصص والأذكار...)</label><input type="range" id="ts_z" min="0.9" max="1.4" step="0.05"><span id="ts_zv" class="muted"></span></div>
  <div class="toolbar"><label>نوع خط النص (القرآن والأحاديث والقصص)</label><select class="field" id="ts_f"><option value="">الافتراضي</option><option value="amiri">أميري</option><option value="sch">شهرزاد الجديد (Scheherazade)</option><option value="naskh">نسخ (Noto Naskh)</option></select></div>
@@ -97,9 +95,8 @@ Pages.settings=async()=>{const R=await loadScript('data/reciters.js','RECITERS')
  $('#stf').value=LS.get('fs',2);$('#stfv').textContent=$('#stf').value;$('#stf').oninput=e=>{LS.set('fs',+e.target.value);$('#stfv').textContent=e.target.value};
  const cur=LS.get('reciter',null);if(cur)$('#str').value=cur;$('#str').onchange=e=>{LS.set('reciter',e.target.value);toast('تم تغيير القارئ الافتراضي')};
  $('#stp').value=LS.get('pmeth',5);$('#stp').onchange=e=>LS.set('pmeth',+e.target.value);
- $('#stl').value=(window.AmalLang?AmalLang.get():'ar');$('#stl').onchange=e=>AmalLang.set(e.target.value);
  const dl=async(urls)=>{const st=$('#offs');if(!('caches' in window)){st.textContent='المتصفح لا يدعم التخزين';return}let ok=0;for(const u of urls){try{const r=await fetch(u);if(r.ok){const c=await caches.open('amal-v10');await c.put(u,r);ok++}}catch(e){}st.textContent=AR(ok)+' / '+AR(urls.length)}st.textContent=AR(ok)+' من '+AR(urls.length)+' ملف تم تنزيله'+(ok<urls.length?' (بعضها فشل، أعد المحاولة)':'')};
- $('#off1').onclick=()=>dl(['index.html','quran.html','surah.html','hadith.html','azkar.html','duas.html','quiz.html','tafsir.html','prophets.html','qisas.html','seerah.html','companions.html','fiqh.html','kids.html','newmuslim.html','library.html','names-of-allah.html','qibla.html','salah.html','hijri.html','favorites.html','settings.html','search.html','reciters.html','css/style.css','js/core.js','js/p3.js','js/p4.js','js/p5.js','js/p6.js','js/p7.js','data/mosques.js','videomaker.html','oldschool.html','data/old-egyptian.js','js/i18n.js','wallpapers.html','scholars.html','contact.html','report.html','data/scholars.js','data/quran.js','data/juz.js','data/tafsir-muyassar.js','data/adhkar.js','data/names.js','data/prophets.js','data/qisas.js','data/reciters.js','img/hero.jpg','data/hadith-index.js','data/hadith/nawawi-1.js','data/hadith/qudsi-1.js']);
+ $('#off1').onclick=()=>dl(['index.html','quran.html','surah.html','hadith.html','azkar.html','duas.html','quiz.html','tafsir.html','prophets.html','qisas.html','seerah.html','companions.html','fiqh.html','kids.html','newmuslim.html','library.html','names-of-allah.html','qibla.html','salah.html','hijri.html','favorites.html','settings.html','search.html','reciters.html','css/style.css','js/core.js','js/p3.js','js/p4.js','js/p5.js','js/p6.js','js/p7.js','data/mosques.js','videomaker.html','oldschool.html','data/old-egyptian.js','wallpapers.html','scholars.html','contact.html','report.html','data/scholars.js','data/quran.js','data/juz.js','data/tafsir-muyassar.js','data/adhkar.js','data/names.js','data/prophets.js','data/qisas.js','data/reciters.js','img/hero.jpg','data/hadith-index.js','data/hadith/nawawi-1.js','data/hadith/qudsi-1.js']);
  $('#off2').onclick=async()=>{const HI=await loadScript('data/hadith-index.js','HINDEX');const L=[];Object.keys(HI).forEach(c=>HI[c].forEach(b=>L.push(`data/hadith/${c}-${b.b}.js`)));dl(L)};
 
  {const g=(k,d)=>LS.get(k,d),pv=()=>{const e=$('#ts_pv'),h=document.documentElement;if(h.dataset.rf)e.style.fontFamily=getComputedStyle(h).getPropertyValue('--rf');else e.style.fontFamily="'Amiri',serif"};
