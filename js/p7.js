@@ -242,14 +242,21 @@ const makeVid=url=>{killVid();const v=document.createElement('video');v.muted=tr
  const OSI=await loadScript('data/egypt-index.js','EGYPT_INDEX').catch(()=>[]);
  const RAW=(RCL.list||RCL).filter(r=>r.server&&!RMAP[r.key]);
  let userFile=null,userData=null;
- const asrRun=async(file,onp)=>{const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');env.allowLocalModels=false;env.useBrowserCache=true;
+ const asrRun=async(file,onp)=>{
+  onp('تجهيز نموذج التفريغ (مرة واحدة، ~٨٠ ميجا)…');
+  await new Promise(r=>setTimeout(r,60));
+  const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');env.allowLocalModels=false;env.useBrowserCache=true;
   const asr=await pipeline('automatic-speech-recognition','Xenova/whisper-base',{quantized:true,progress_callback:p=>{if(p&&p.status==='progress'&&p.progress)onp('تنزيل نموذج التفريغ '+Math.round(p.progress)+'%')}});
-  onp('جارٍ قراءة الملف…');const ab=await file.arrayBuffer();const AC2=window.AudioContext||window.webkitAudioContext;const ac2=new AC2({sampleRate:16000});
+  onp('جارٍ قراءة الملف…');
+  const ab=await file.arrayBuffer();const AC2=window.AudioContext||window.webkitAudioContext;const ac2=new AC2({sampleRate:16000});
   const b2=await ac2.decodeAudioData(ab);const len=Math.round(b2.duration*16000),ch0=b2.getChannelData(0);const mono=new Float32Array(len);
   for(let i=0;i<len;i++)mono[i]=ch0[Math.floor(i*b2.sampleRate/16000)]||0;
+  try{ac2.close()}catch(e){}
   onp('جارٍ التفريغ… (الصوت '+Math.round(b2.duration)+' ثانية)');const t0=Date.now();
-  const res=await asr(mono,{language:'ar',task:'transcribe',chunk_length_s:30,stride_length_s:5});
-  const asrSec=(Date.now()-t0)/1000;try{ac2.close()}catch(e){}
+  onp('جارٍ التفريغ… استنى، الصفحة هتتجمّد شوية — متقفلهاش.');
+  await new Promise(r=>setTimeout(r,80));
+  const tA=Date.now();const res=await asr(mono,{language:'ar',task:'transcribe',chunk_length_s:30,stride_length_s:5});
+  const asrSec=(Date.now()-tA)/1000;
   const nz=x=>x.replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A\s]/g,' ').replace(/\s+/g,' ').trim();
   let txt=nz(res.text);const bas=nz('بسم الله الرحمن الرحيم');const bi=txt.indexOf(bas);if(bi===0)txt=txt.slice(bas.length).trim();else if(bi>0&&bi<25)txt=(txt.slice(0,bi)+' '+txt.slice(bi+bas.length)).trim();
   const T=txt.split(' ').filter(w=>w.length>1);
