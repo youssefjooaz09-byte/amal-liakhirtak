@@ -380,7 +380,21 @@ Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG
  <div class="notice">تسجيلات قرّاء المدرسة المصرية القديمة كما هي في تطبيق مآب، تُشغَّل من مصدرها مباشرة ولا نُعيد استضافتها. اسم السورة مكتوب حيث ذكره المصدر؛ والتلاوة التي لا يذكر عنوانها سورة تظهر بوصفها الأصلي بدون تخمين. وما كان على إسلام ويب يبقى رابطًا يفتح صفحته عنده لأنها تمنع التشغيل داخل مواقع أخرى.</div>
  <div class="toolbar"><input class="field" id="oq" type="search" placeholder="ابحث باسم القارئ أو السورة..." style="flex:1;min-width:200px"></div>
  <div class="toolbar" id="oc"><button class="btn sm gold" data-w="all">الكل</button>${IX.map(r=>`<button class="btn sm" data-w="${r.key}">${esc(r.name)}</button>`).join('')}</div>
- <audio id="egau" controls preload="none" hidden style="width:100%;margin:8px 0"></audio>
+<style>
+#egp{position:fixed;inset-inline:0;bottom:0;z-index:78;display:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#0e1a2b,#14243f);border-top:1px solid var(--gold,#c9a24b);
+  box-shadow:0 -10px 30px rgba(0,0,0,.45);direction:rtl}
+#egp.on{display:block}
+#egp,#egp *{transform:none!important}
+#egp[data-mb-rv]{opacity:1!important}
+#egp .egp-r{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#egp .egp-t{flex:1;min-width:0;font-size:.85rem;color:#F3EFE6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#egp .egp-x{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(201,162,75,.55);background:transparent;
+  color:#F3EFE6;font-size:.95rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+#egp audio{width:100%;height:38px;display:block}
+@media (max-width:560px){#egp{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}#egp audio{height:34px}}
+</style>
+ <div id="egp" role="region" aria-label="مشغل التلاوة"><div class="egp-r"><span class="egp-t" id="egpt">التلاوة</span><button class="egp-x" id="egpx" type="button" aria-label="إغلاق المشغل">✕</button></div><audio id="egau" controls preload="none"></audio></div>
  <div id="og"></div>
  <div class="notice" style="margin-top:12px"><b>لم نجد له تسجيلًا:</b> ${D.missing.map(m=>esc(m[0])+' ('+esc(m[1])+')').join(' · ')}</div>`;
  const draw=()=>{const L=IX.filter(r=>(who==='all'||r.key===who)&&(!qs||norm(r.name).includes(norm(qs))));
@@ -396,11 +410,18 @@ Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{const k=b.dataset.open;if(open[k]){delete open[k];draw();return}b.disabled=true;b.textContent='جارٍ التحميل…';try{await getTracks(k)}catch(e){toast('تعذر تحميل تلاوات هذا القارئ')}open[k]=1;draw()});
   document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const k=b.dataset.more;page[k]=(page[k]||40)+60;draw()});
   document.querySelectorAll('[data-q2]').forEach(inp=>{inp.oninput=()=>{q2[inp.dataset.q2]=inp.value.trim();page[inp.dataset.q2]=40;const pos=inp.selectionStart;draw();const nx=document.querySelector('[data-q2="'+inp.dataset.q2+'"]');if(nx){nx.focus();try{nx.setSelectionRange(pos,pos)}catch(e){}}}});
-  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.play.split(':');const t=(cache[k]||[])[+i];if(!t)return;const a=$('#egau');a.hidden=false;a.src=t.u;a.play().catch(()=>toast('تعذر تشغيل التلاوة'));document.querySelectorAll('[data-play]').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--gold)';const s=t.s?('سورة '+Q[t.s-1].name):clean(t.t);a.dataset.t=s;toast('جارٍ التشغيل: '+s)});
-  document.querySelectorAll('select[data-clips]').forEach(sel=>{sel.onchange=()=>{const rr=D.list.find(x=>x.key===sel.dataset.clips);if(!rr||sel.value==='')return;const c=rr.clips[+sel.value];const a=$('#egau');a.src=c.u;a.play().catch(()=>{})}});
-  document.querySelectorAll('[data-of]').forEach(sf=>{sf.onchange=()=>{const rr=D.list.find(r=>r.full);if(!rr||!sf.value)return;const a=$('#egau');a.src=rr.full+String(sf.value).padStart(3,'0')+'.mp3';a.play().catch(()=>{})}});
+  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.play.split(':');const t=(cache[k]||[])[+i];if(!t)return;const s=t.s?('سورة '+Q[t.s-1].name):clean(t.t);egpPlay(t.u,s);document.querySelectorAll('[data-play]').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--gold)';toast('جارٍ التشغيل: '+s)});
+  document.querySelectorAll('select[data-clips]').forEach(sel=>{sel.onchange=()=>{const rr=D.list.find(x=>x.key===sel.dataset.clips);if(!rr||sel.value==='')return;const c=rr.clips[+sel.value];egpPlay(c.u,rr.name+' — '+c.t)}});
+  document.querySelectorAll('[data-of]').forEach(sf=>{sf.onchange=()=>{const rr=D.list.find(r=>r.full);if(!rr||!sf.value)return;egpPlay(rr.full+String(sf.value).padStart(3,'0')+'.mp3',rr.name+' — سورة '+Q[sf.value-1].name)}});
   document.querySelectorAll('[data-odl]').forEach(bt=>{bt.onclick=()=>{const sel=document.querySelector('[data-of="'+bt.dataset.odl+'"]');const v=sel?sel.value:'';const rr=D.list.find(r=>r.full);if(!v||!rr){toast('اختر سورة أولًا');return}dlAudio(rr.full+String(v).padStart(3,'0')+'.mp3',rr.name+' - سورة '+Q[v-1].name)}});
  };
+ const qa=location.search.match(/[?&]qa=([^&]+)/);if(qa){const k=qa[1];(async()=>{try{const rx=IX.find(r=>r.key===k);if(rx){qs=rx.name;const qi=$('#oq');if(qi)qi.value=qs}await getTracks(k);open[k]=1;draw();const b=document.querySelector('[data-play^="'+k+':"]');if(b){setTimeout(()=>{b.click();setTimeout(()=>{const r=b.getBoundingClientRect();window.scrollTo(0,Math.max(0,window.scrollY+r.top-160))},250)},400)}}catch(e){}})()}
+ const egpMount=()=>{const p=$('#egp');if(!p)return p;if(p.parentNode!==document.body){p.removeAttribute('data-mb-rv');p.style.opacity='1';document.body.appendChild(p)}return p};
+ const egpFit=()=>{const p=egpMount();if(!p)return;const bn=document.getElementById('bnav');p.style.bottom=(bn&&bn.offsetHeight?bn.offsetHeight:0)+'px'};
+ if(!window.__egpFitWired){window.__egpFitWired=1;addEventListener('resize',()=>{const p=$('#egp');if(p&&p.classList.contains('on'))egpFit()})}
+ const egpPlay=(u,label)=>{const p=$('#egp'),a=$('#egau');if(!p||!a)return;egpFit();p.classList.add('on');const t=$('#egpt');if(t)t.textContent=label||'التلاوة';a.src=u;a.play().catch(()=>toast('تعذر تشغيل التلاوة'));let n=0;const tk=setInterval(()=>{egpFit();if(++n>13)clearInterval(tk)},150)};
+ const egpClose=()=>{const p=$('#egp'),a=$('#egau');if(!p||!a)return;a.pause();a.removeAttribute('src');try{a.load()}catch(e){}p.classList.remove('on')};
+ const egpx=$('#egpx');if(egpx)egpx.onclick=egpClose;egpMount();
  draw();$('#oq').oninput=e=>{qs=e.target.value.trim();draw()};$('#oc').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;who=b.dataset.w;$$('#oc .btn').forEach(x=>x.classList.toggle('gold',x===b));draw()};
 };
 };
