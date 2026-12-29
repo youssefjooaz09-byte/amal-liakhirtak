@@ -371,7 +371,7 @@ mr.start(500);const t0=performance.now();if(ac){await ac.resume();let when=ac.cu
 Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG'),Q=await needQ(),IX=await loadScript('data/egypt-index.js','EGYPT_INDEX');
  const old={};D.list.forEach(r=>old[norm(r.name)]=r);
  let who='all',qs='',open={},q2={},page={};
- const cache={};
+ const cache={},LISTS={};
  const getTracks=async key=>{if(cache[key])return cache[key];const g='EGYPT_'+key.replace(/-/g,'_').toUpperCase();const arr=await loadScript('data/egypt/'+key+'.js',g);cache[key]=arr;return arr};
  const gid=key=>'EGYPT_'+key.replace(/-/g,'_').toUpperCase();
  const lbl=t=>{if(t.s)return '<b>سورة '+esc(Q[t.s-1]?Q[t.s-1].name:'')+'</b>';return '<b>تلاوة</b>'};
@@ -381,25 +381,56 @@ Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG
  <div class="toolbar"><input class="field" id="oq" type="search" placeholder="ابحث باسم القارئ أو السورة..." style="flex:1;min-width:200px"></div>
  <div class="toolbar" id="oc"><button class="btn sm gold" data-w="all">الكل</button>${IX.map(r=>`<button class="btn sm" data-w="${r.key}">${esc(r.name)}</button>`).join('')}</div>
 <style>
-#egp{position:fixed;inset-inline:0;bottom:0;z-index:78;display:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,#0e1a2b,#14243f);border-top:1px solid var(--gold,#c9a24b);
-  box-shadow:0 -10px 30px rgba(0,0,0,.45);direction:rtl}
+#egp{position:fixed;inset-inline:0;bottom:0;z-index:78;display:none;
+  background:linear-gradient(180deg,#0d1830,#14243f);border-top:1px solid rgba(201,162,75,.75);
+  box-shadow:0 -12px 34px rgba(0,0,0,.5);direction:rtl;font-family:inherit}
 #egp.on{display:block}
 #egp,#egp *{transform:none!important}
 #egp[data-mb-rv]{opacity:1!important}
-#egp .egp-r{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-#egp .egp-t{flex:1;min-width:0;font-size:.85rem;color:#F3EFE6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#egp .egp-x{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(201,162,75,.55);background:transparent;
-  color:#F3EFE6;font-size:.95rem;line-height:1;cursor:pointer;display:grid;place-items:center}
-#egp audio{width:100%;height:38px;display:block}
-@media (max-width:560px){#egp{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}#egp audio{height:34px}}
+#egp .egp-in{max-width:1080px;margin:auto;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,420px) auto;align-items:center;gap:8px 12px}
+#egp .egp-meta{min-width:0;display:flex;align-items:baseline;gap:7px;line-height:1.5;overflow:hidden}
+#egp .egp-meta b{font-size:.95rem;font-weight:700;color:#F6F1E4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+#egp .egp-meta span{font-size:.78rem;color:#b9c3d2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto}
+#egp audio{width:100%;height:38px;display:block;min-width:0}
+#egp .egp-ctl{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+#egp .egp-ctl button,#egp .egp-x{width:34px;height:34px;flex:none;border-radius:10px;cursor:pointer;
+  border:1px solid rgba(201,162,75,.4);background:rgba(255,255,255,.05);color:#F6F1E4;
+  font-size:.95rem;line-height:1;display:grid;place-items:center;font-family:inherit;padding:0}
+#egp .egp-ctl button:hover{border-color:rgba(201,162,75,.8);background:rgba(255,255,255,.1)}
+#egp .egp-ctl button[aria-pressed="true"]{background:rgba(201,162,75,.24);border-color:#c9a24b;color:#fff}
+#egp .egp-ctl button:disabled{opacity:.35;cursor:default}
+#egp .egp-x{border-radius:50%;border-color:rgba(201,162,75,.55);font-size:.9rem}
+#egp select{height:34px;border-radius:10px;background:rgba(255,255,255,.05);color:#F6F1E4;
+  border:1px solid rgba(201,162,75,.4);font-family:inherit;font-size:.78rem;padding:0 6px;cursor:pointer}
+@media (max-width:700px){
+  #egp .egp-in{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+  #egp .egp-meta{grid-column:1;grid-row:1}
+  #egp .egp-x{grid-column:2;grid-row:1;width:30px;height:30px}
+  #egp audio{grid-column:1/-1;grid-row:2;height:36px}
+  #egp .egp-ctl{grid-column:1/-1;grid-row:3;justify-content:space-between;gap:4px}
+  #egp .egp-ctl button{width:32px;height:32px}
+  #egp select{height:32px}
+}
 </style>
- <div id="egp" role="region" aria-label="مشغل التلاوة"><div class="egp-r"><span class="egp-t" id="egpt">التلاوة</span><button class="egp-x" id="egpx" type="button" aria-label="إغلاق المشغل">✕</button></div><audio id="egau" controls preload="none"></audio></div>
+ <div id="egp" role="region" aria-label="مشغل التلاوة"><div class="egp-in">
+  <div class="egp-meta"><b id="egps">التلاوة</b><span id="egpr"></span></div>
+  <div class="egp-ctl">
+   <button type="button" data-eg="prev" aria-label="التلاوة السابقة">⏮</button>
+   <button type="button" data-eg="next" aria-label="التلاوة التالية">⏭</button>
+   <select id="egpspeed" aria-label="سرعة التشغيل"><option value="0.75">٠٫٧٥×</option><option value="1" selected>١×</option><option value="1.25">١٫٢٥×</option><option value="1.5">١٫٥×</option><option value="1.75">١٫٧٥×</option></select>
+   <button type="button" data-eg="rep" aria-label="تكرار التلاوة" aria-pressed="false">↻</button>
+   <button type="button" data-eg="dl" aria-label="تنزيل التلاوة">⬇</button>
+   <button type="button" data-eg="sh" aria-label="مشاركة التلاوة">⤴</button>
+  </div>
+  <audio id="egau" controls preload="none"></audio>
+  <button class="egp-x" id="egpx" type="button" aria-label="إغلاق المشغل">✕</button>
+ </div></div>
  <div id="og"></div>
  <div class="notice" style="margin-top:12px"><b>لم نجد له تسجيلًا:</b> ${D.missing.map(m=>esc(m[0])+' ('+esc(m[1])+')').join(' · ')}</div>`;
  const draw=()=>{const L=IX.filter(r=>(who==='all'||r.key===who)&&(!qs||norm(r.name).includes(norm(qs))));
   $('#og').innerHTML=L.map(r=>{const o=old[norm(r.name)];const isOpen=!!open[r.key];const tr=cache[r.key]||[];const f=q2[r.key]||'';const fn=norm(f);
-   const list=isOpen?tr.filter(t=>!fn||(t.s&&norm(Q[t.s-1]?Q[t.s-1].name:'').includes(fn))||norm(t.t).includes(fn)):[];const shown=page[r.key]||40;
+   const list=isOpen?tr.filter(t=>!fn||(t.s&&norm(Q[t.s-1]?Q[t.s-1].name:'').includes(fn))||norm(t.t).includes(fn)):[];const shown=page[r.key]||40;LISTS[r.key]=list;
    return `<div class="card" style="margin:10px 0"><h3>${esc(r.name)}</h3><div class="muted">تسجيلات منتقاة${r.p?' · <span class="tag">غير مكتملة</span>':''}${r.note||(o&&o.kind)?' · '+esc(r.note||(o&&o.kind)):''}${o&&o.page?` · <a href="${esc(o.page)}" target="_blank" rel="noopener">صفحة القارئ في إسلام ويب</a>`:''}</div>
    ${o&&o.full?`<div class="toolbar"><select class="field" data-of="${r.key}"><option value="">اختر سورة…</option>${Q.map(q=>`<option value="${q.n}">${AR(q.n)}. ${q.name}</option>`).join('')}</select><button class="btn sm" type="button" data-odl="${r.key}">⬇ تنزيل السورة المختارة</button></div>`:''}
    ${o&&o.clips?`<div class="muted">${esc(o.clipNote||'')}</div><div class="toolbar"><select class="field" data-clips="${o.key}" aria-label="اختر تسجيلًا"><option value="">اختر تسجيلًا…</option>${o.clips.map((c,i)=>`<option value="${i}">${esc(c.t)}</option>`).join('')}</select></div>`:''}
@@ -410,18 +441,41 @@ Pages.oldschool=async()=>{const D=await loadScript('data/old-egyptian.js','OLDEG
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{const k=b.dataset.open;if(open[k]){delete open[k];draw();return}b.disabled=true;b.textContent='جارٍ التحميل…';try{await getTracks(k)}catch(e){toast('تعذر تحميل تلاوات هذا القارئ')}open[k]=1;draw()});
   document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const k=b.dataset.more;page[k]=(page[k]||40)+60;draw()});
   document.querySelectorAll('[data-q2]').forEach(inp=>{inp.oninput=()=>{q2[inp.dataset.q2]=inp.value.trim();page[inp.dataset.q2]=40;const pos=inp.selectionStart;draw();const nx=document.querySelector('[data-q2="'+inp.dataset.q2+'"]');if(nx){nx.focus();try{nx.setSelectionRange(pos,pos)}catch(e){}}}});
-  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.play.split(':');const t=(cache[k]||[])[+i];if(!t)return;const s=t.s?('سورة '+Q[t.s-1].name):clean(t.t);egpPlay(t.u,s);document.querySelectorAll('[data-play]').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--gold)';toast('جارٍ التشغيل: '+s)});
-  document.querySelectorAll('select[data-clips]').forEach(sel=>{sel.onchange=()=>{const rr=D.list.find(x=>x.key===sel.dataset.clips);if(!rr||sel.value==='')return;const c=rr.clips[+sel.value];egpPlay(c.u,rr.name+' — '+c.t)}});
-  document.querySelectorAll('[data-of]').forEach(sf=>{sf.onchange=()=>{const rr=D.list.find(r=>r.full);if(!rr||!sf.value)return;egpPlay(rr.full+String(sf.value).padStart(3,'0')+'.mp3',rr.name+' — سورة '+Q[sf.value-1].name)}});
+  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.play.split(':');const t=(cache[k]||[])[+i];if(!t)return;const s=t.s?('سورة '+Q[t.s-1].name):clean(t.t);const rx=IX.find(x=>x.key===k);egpPlay(t.u,{surah:s,reciter:rx?rx.name:'',list:LISTS[k]||[],idx:(LISTS[k]||[]).indexOf(t),key:k});document.querySelectorAll('[data-play]').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--gold)';toast('جارٍ التشغيل: '+s)});
+  document.querySelectorAll('select[data-clips]').forEach(sel=>{sel.onchange=()=>{const rr=D.list.find(x=>x.key===sel.dataset.clips);if(!rr||sel.value==='')return;const c=rr.clips[+sel.value];egpPlay(c.u,{surah:c.t,reciter:rr.name,list:[],idx:-1,key:''})}});
+  document.querySelectorAll('[data-of]').forEach(sf=>{sf.onchange=()=>{const rr=D.list.find(r=>r.full);if(!rr||!sf.value)return;egpPlay(rr.full+String(sf.value).padStart(3,'0')+'.mp3',{surah:'سورة '+Q[sf.value-1].name,reciter:rr.name,list:[],idx:-1,key:''})}});
   document.querySelectorAll('[data-odl]').forEach(bt=>{bt.onclick=()=>{const sel=document.querySelector('[data-of="'+bt.dataset.odl+'"]');const v=sel?sel.value:'';const rr=D.list.find(r=>r.full);if(!v||!rr){toast('اختر سورة أولًا');return}dlAudio(rr.full+String(v).padStart(3,'0')+'.mp3',rr.name+' - سورة '+Q[v-1].name)}});
  };
  const qa=location.search.match(/[?&]qa=([^&]+)/);if(qa){const k=qa[1];(async()=>{try{const rx=IX.find(r=>r.key===k);if(rx){qs=rx.name;const qi=$('#oq');if(qi)qi.value=qs}await getTracks(k);open[k]=1;draw();const b=document.querySelector('[data-play^="'+k+':"]');if(b){setTimeout(()=>{b.click();setTimeout(()=>{const r=b.getBoundingClientRect();window.scrollTo(0,Math.max(0,window.scrollY+r.top-160))},250)},400)}}catch(e){}})()}
+ const EG={url:'',surah:'',reciter:'',list:[],idx:0,key:''};
  const egpMount=()=>{const p=$('#egp');if(!p)return p;if(p.parentNode!==document.body){p.removeAttribute('data-mb-rv');p.style.opacity='1';document.body.appendChild(p)}return p};
  const egpFit=()=>{const p=egpMount();if(!p)return;const bn=document.getElementById('bnav');p.style.bottom=(bn&&bn.offsetHeight?bn.offsetHeight:0)+'px'};
  if(!window.__egpFitWired){window.__egpFitWired=1;addEventListener('resize',()=>{const p=$('#egp');if(p&&p.classList.contains('on'))egpFit()})}
- const egpPlay=(u,label)=>{const p=$('#egp'),a=$('#egau');if(!p||!a)return;egpFit();p.classList.add('on');const t=$('#egpt');if(t)t.textContent=label||'التلاوة';a.src=u;a.play().catch(()=>toast('تعذر تشغيل التلاوة'));let n=0;const tk=setInterval(()=>{egpFit();if(++n>13)clearInterval(tk)},150)};
+ const egpLabel=()=>{const st=$('#egps'),sr=$('#egpr');if(st)st.textContent=EG.surah||'التلاوة';if(sr)sr.textContent=EG.reciter||'';
+   const pv=document.querySelector('[data-eg="prev"]'),nx=document.querySelector('[data-eg="next"]');
+   if(pv)pv.disabled=!(EG.list.length&&EG.idx>0);if(nx)nx.disabled=!(EG.list.length&&EG.idx>-1&&EG.idx<EG.list.length-1)};
+ const egpApply=()=>{const a=$('#egau');if(!a)return;const sp=+LS.get('prate',1)||1;a.playbackRate=sp;const sel=$('#egpspeed');if(sel)sel.value=String(sp)};
+ const egpPlay=(u,opt)=>{const p=$('#egp'),a=$('#egau');if(!p||!a)return;
+   if(opt){EG.url=u;EG.surah=opt.surah||'';EG.reciter=opt.reciter||'';EG.list=opt.list||[];EG.idx=typeof opt.idx==='number'?opt.idx:-1;EG.key=opt.key||''}
+   else EG.url=u;
+   egpFit();p.classList.add('on');egpLabel();a.src=u;egpApply();
+   a.play().catch(()=>toast('تعذر تشغيل التلاوة'));
+   let n=0;const tk=setInterval(()=>{egpFit();if(++n>13)clearInterval(tk)},150)};
  const egpClose=()=>{const p=$('#egp'),a=$('#egau');if(!p||!a)return;a.pause();a.removeAttribute('src');try{a.load()}catch(e){}p.classList.remove('on')};
- const egpx=$('#egpx');if(egpx)egpx.onclick=egpClose;egpMount();
+ const egpStep=d=>{if(!EG.list.length)return;const j=EG.idx+d;const t=EG.list[j];if(!t)return;const s=t.s?('سورة '+Q[t.s-1].name):clean(t.t);egpPlay(t.u,{surah:s,reciter:EG.reciter,list:EG.list,idx:j,key:EG.key})};
+ const egpx=$('#egpx');if(egpx)egpx.onclick=egpClose;
+ document.querySelectorAll('#egp [data-eg]').forEach(bt=>{bt.onclick=()=>{const w=bt.dataset.eg,a=$('#egau');
+   if(w==='prev')return egpStep(-1);
+   if(w==='next')return egpStep(1);
+   if(w==='rep'){if(!a)return;a.loop=!a.loop;bt.setAttribute('aria-pressed',a.loop?'true':'false');toast(a.loop?'تكرار التلاوة: مفعّل':'تكرار التلاوة: متوقف');return}
+   if(w==='dl'){if(!EG.url)return;dlAudio(EG.url,(EG.reciter?EG.reciter+' - ':'')+(EG.surah||'تلاوة'));return}
+   if(w==='sh'){if(!EG.url)return;const txt=(EG.reciter?EG.reciter+' - ':'')+(EG.surah||'تلاوة');
+     if(navigator.share){navigator.share({title:txt,url:EG.url}).catch(()=>{})}
+     else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(EG.url).then(()=>toast('تم نسخ رابط التلاوة')).catch(()=>window.open(EG.url,'_blank','noopener'))}
+     else window.open(EG.url,'_blank','noopener');
+     return}}});
+ const egpSp=$('#egpspeed');if(egpSp){egpSp.onchange=()=>{const a=$('#egau');if(a)a.playbackRate=+egpSp.value;LS.set('prate',+egpSp.value)}};
+ egpMount();egpApply();
  draw();$('#oq').oninput=e=>{qs=e.target.value.trim();draw()};$('#oc').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;who=b.dataset.w;$$('#oc .btn').forEach(x=>x.classList.toggle('gold',x===b));draw()};
 };
 };
