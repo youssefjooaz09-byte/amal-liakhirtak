@@ -1,0 +1,1 @@
+window.EGYPT_KHALED_ATTIA=[]
